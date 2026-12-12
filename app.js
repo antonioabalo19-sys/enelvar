@@ -50,9 +50,12 @@ function cabecera() {
     menu.append(a);
   });
 
-  document.getElementById("cabecera").append(marca, menu);
-  document.getElementById("pie").textContent =
-    "© " + new Date().getFullYear() + " En el VAR. Noticias y entrevistas deportivas.";
+  const interior = el("div", "interior");
+  interior.append(marca, menu);
+  document.getElementById("cabecera").append(interior);
+  const pie = el("div", "interior");
+  pie.textContent = "© " + new Date().getFullYear() + " En el VAR. Noticias y entrevistas deportivas.";
+  document.getElementById("pie").append(pie);
 }
 
 async function cargar() {
@@ -91,6 +94,7 @@ async function inicio() {
     const [primera, ...resto] = notas;
     main.append(tarjeta(primera, true));
     if (resto.length) {
+      if (!cat) main.append(el("h2", "subtitulo", "Más notas"));
       const grilla = el("section", "grilla");
       resto.forEach((n) => grilla.append(tarjeta(n)));
       main.append(grilla);
