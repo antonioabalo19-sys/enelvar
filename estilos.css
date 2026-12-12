@@ -47,6 +47,8 @@ a:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: 3px; }
   border-radius: 4px;
   color: var(--verde-claro);
 }
+.marca { display: flex; align-items: center; gap: 0.7rem; }
+.marca .logo { display: block; height: 3rem; width: 3rem; border-radius: 50%; }
 .cabecera nav { display: flex; gap: 0.25rem; overflow-x: auto; max-width: 100%; }
 .cabecera nav a {
   padding: 0.5rem 0.75rem;

@@ -31,7 +31,13 @@ function imagen(n) {
 function cabecera() {
   const marca = el("a", "marca");
   marca.href = "index.html";
-  marca.append("En el ", el("span", "var", "VAR"));
+  const texto = el("span");
+  texto.append("En el ", el("span", "var", "VAR"));
+  const logo = el("img", "logo");
+  logo.src = "imagenes/logo.png";
+  logo.alt = "En el VAR";
+  logo.onerror = () => logo.remove();
+  marca.append(logo, texto);
 
   const menu = el("nav");
   menu.setAttribute("aria-label", "Secciones");
