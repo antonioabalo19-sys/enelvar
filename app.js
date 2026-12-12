@@ -1,0 +1,134 @@
+const CATEGORIAS = ["Fútbol", "Básquetbol", "Otros deportes", "Entrevistas"];
+const params = new URLSearchParams(location.search);
+const pagina = document.body.dataset.pagina;
+
+function el(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto) e.textContent = texto;
+  return e;
+}
+
+function fecha(iso) {
+  return new Date(iso + "T00:00:00").toLocaleDateString("es-UY", {
+    day: "numeric", month: "long", year: "numeric"
+  });
+}
+
+function imagen(n) {
+  if (n.imagen) {
+    const img = el("img");
+    img.src = n.imagen;
+    img.alt = n.titulo;
+    img.loading = "lazy";
+    return img;
+  }
+  const vacia = el("div", "sin-imagen");
+  vacia.setAttribute("aria-hidden", "true");
+  return vacia;
+}
+
+function cabecera() {
+  const marca = el("a", "marca");
+  marca.href = "index.html";
+  marca.append("En el ", el("span", "var", "VAR"));
+
+  const menu = el("nav");
+  menu.setAttribute("aria-label", "Secciones");
+  const actual = params.get("cat") || "";
+  const items = [["Inicio", ""]].concat(CATEGORIAS.map((c) => [c, c]));
+  items.forEach(([texto, cat]) => {
+    const a = el("a", null, texto);
+    a.href = cat ? "index.html?cat=" + encodeURIComponent(cat) : "index.html";
+    if (pagina === "inicio" && cat === actual) a.setAttribute("aria-current", "page");
+    menu.append(a);
+  });
+
+  document.getElementById("cabecera").append(marca, menu);
+  document.getElementById("pie").textContent =
+    "© " + new Date().getFullYear() + " En el VAR. Noticias y entrevistas deportivas.";
+}
+
+async function cargar() {
+  const r = await fetch("notas.json");
+  if (!r.ok) throw new Error("No se pudo leer notas.json");
+  const notas = await r.json();
+  return notas.sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+
+function tarjeta(n, grande) {
+  const a = el("a", "tarjeta" + (grande ? " grande" : ""));
+  a.href = "nota.html?id=" + encodeURIComponent(n.id);
+  const cuerpo = el("div", "cuerpo");
+  cuerpo.append(
+    el("span", "cat", n.categoria),
+    el("h2", null, n.titulo),
+    el("p", "resumen", n.resumen || ""),
+    el("time", "fecha", fecha(n.fecha))
+  );
+  a.append(imagen(n), cuerpo);
+  return a;
+}
+
+async function inicio() {
+  const main = document.getElementById("contenido");
+  const cat = params.get("cat");
+  try {
+    let notas = await cargar();
+    if (cat) notas = notas.filter((n) => n.categoria === cat);
+    main.replaceChildren();
+    if (cat) main.append(el("h1", "titulo-seccion", cat));
+    if (!notas.length) {
+      main.append(el("p", "vacio", "Todavía no hay notas en esta sección."));
+      return;
+    }
+    const [primera, ...resto] = notas;
+    main.append(tarjeta(primera, true));
+    if (resto.length) {
+      const grilla = el("section", "grilla");
+      resto.forEach((n) => grilla.append(tarjeta(n)));
+      main.append(grilla);
+    }
+  } catch (e) {
+    main.replaceChildren(el("p", "vacio", "No se pudieron cargar las notas. Recargá la página."));
+  }
+}
+
+async function nota() {
+  const main = document.getElementById("contenido");
+  try {
+    const notas = await cargar();
+    const n = notas.find((x) => String(x.id) === params.get("id"));
+    if (!n) {
+      main.replaceChildren(el("p", "vacio", "No encontramos esta nota."));
+      return;
+    }
+    document.title = n.titulo + " | En el VAR";
+    const art = el("article", "nota");
+    art.append(el("span", "cat", n.categoria), el("h1", null, n.titulo), el("time", "fecha", fecha(n.fecha)));
+
+    if (n.video && /^[\w-]{11}$/.test(n.video)) {
+      const caja = el("div", "video");
+      const f = el("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + n.video;
+      f.title = n.titulo;
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      caja.append(f);
+      art.append(caja);
+    } else {
+      art.append(imagen(n));
+    }
+
+    (n.texto || []).forEach((p) => art.append(el("p", null, p)));
+    const volver = el("a", "volver", "Volver a la portada");
+    volver.href = "index.html";
+    art.append(volver);
+    main.replaceChildren(art);
+  } catch (e) {
+    main.replaceChildren(el("p", "vacio", "No se pudo cargar la nota. Recargá la página."));
+  }
+}
+
+cabecera();
+if (pagina === "nota") nota(); else inicio();

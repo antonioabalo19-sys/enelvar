@@ -1,0 +1,52 @@
+[
+  {
+    "id": 4,
+    "titulo": "Entrevista de ejemplo: charla con un entrenador",
+    "fecha": "2026-12-12",
+    "categoria": "Entrevistas",
+    "resumen": "Así se ve una entrevista con video de YouTube. Reemplazala por la tuya.",
+    "imagen": "",
+    "video": "",
+    "texto": [
+      "Este es un texto de ejemplo para una entrevista. Cada párrafo va entre comillas y separado por una coma.",
+      "Para mostrar un video, poné en \"video\" el código de 11 caracteres del link de YouTube (lo que viene después de v=)."
+    ]
+  },
+  {
+    "id": 3,
+    "titulo": "Nota de ejemplo de fútbol",
+    "fecha": "2026-12-11",
+    "categoria": "Fútbol",
+    "resumen": "Texto corto que aparece en la portada debajo del título.",
+    "imagen": "",
+    "video": "",
+    "texto": [
+      "Este es el primer párrafo de una nota de ejemplo. Borrala y reemplazala por contenido real.",
+      "Este es el segundo párrafo. Podés agregar todos los que necesites."
+    ]
+  },
+  {
+    "id": 2,
+    "titulo": "Nota de ejemplo de básquetbol",
+    "fecha": "2026-12-10",
+    "categoria": "Básquetbol",
+    "resumen": "Otra nota de ejemplo para ver cómo se acomodan las tarjetas.",
+    "imagen": "",
+    "video": "",
+    "texto": [
+      "Texto de ejemplo para la sección de básquetbol."
+    ]
+  },
+  {
+    "id": 1,
+    "titulo": "Nota de ejemplo de otros deportes",
+    "fecha": "2026-12-09",
+    "categoria": "Otros deportes",
+    "resumen": "Para rugby, tenis, atletismo y todo lo que no entre en las otras secciones.",
+    "imagen": "",
+    "video": "",
+    "texto": [
+      "Texto de ejemplo para otros deportes."
+    ]
+  }
+]
