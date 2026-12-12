@@ -1,4 +1,4 @@
-const CATEGORIAS = ["Fútbol", "Básquetbol", "Otros deportes", "Entrevistas"];
+const CATEGORIAS = ["Entrevistas", "Fútbol", "Básquetbol", "Otros deportes"];
 // Completá con tus links para que aparezcan en el pie de página. Dejalo vacío ("") para ocultarlos.
 const REDES = { instagram: "", x: "", email: "" };
 
@@ -68,7 +68,7 @@ function cabecera() {
   const mni = el("div", "interior");
   const actual = params.get("cat") || "";
   [["Inicio", ""]].concat(CATEGORIAS.map((c) => [c, c])).forEach(([t, c]) => {
-    const a = enlace(t, c ? urlCat(c) : "index.html");
+    const a = enlace(t, c ? urlCat(c) : "index.html", c === "Entrevistas" ? "destacada" : undefined);
     if (pagina === "inicio" && c === actual) a.setAttribute("aria-current", "page");
     mni.append(a);
   });
