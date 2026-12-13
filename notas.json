@@ -1,5 +1,17 @@
 [
   {
+    "id": 6,
+    "titulo": "Jaime Baez vuelve",
+    "fecha": "2026-12-13",
+    "categoria": "Fútbol",
+    "resumen": "Vuelve a Peñarol",
+    "imagen": "imagenes/notas/6.jpg",
+    "video": "",
+    "texto": [
+      "226902422690242269024226902415678532269024156785322690241567853226902415678532269024156785322690241567853226902415678532269024"
+    ]
+  },
+  {
     "id": 5,
     "titulo": "Maxi Olivera podria ir a Wanderers",
     "fecha": "2026-12-13",
