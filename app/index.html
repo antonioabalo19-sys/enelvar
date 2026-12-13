@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Publicar | En el VAR</title>
+<meta name="theme-color" content="#0a3622">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --fondo: #0a3622; --campo: #0f4a2e; --claro: #7ddc9f; --suave: #cfe6d8; --borde: rgba(125, 220, 159, 0.3); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fondo); color: #fff; font: 16px/1.5 Arial, Helvetica, sans-serif; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  header { display: flex; align-items: center; gap: 0.75rem; padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem; background: #062417; border-bottom: 3px solid var(--claro); }
+  header img { width: 44px; height: 44px; border-radius: 50%; }
+  h1 { font-size: 1.3rem; margin: 0; }
+  main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+  label { display: block; margin-bottom: 1rem; color: var(--suave); font-size: 0.95rem; }
+  input, select, textarea { display: block; width: 100%; margin-top: 0.3rem; padding: 0.8rem; font: inherit; color: #fff; background: var(--campo); border: 1px solid var(--borde); border-radius: 6px; }
+  textarea { resize: vertical; }
+  :focus-visible { outline: 3px solid var(--claro); outline-offset: 2px; }
+  .foto { display: flex; align-items: center; justify-content: center; min-height: 11rem; margin-bottom: 1rem; padding: 0; overflow: hidden; text-align: center; border: 2px dashed var(--borde); border-radius: 6px; background: var(--campo); cursor: pointer; }
+  .foto img { display: block; width: 100%; max-height: 18rem; object-fit: cover; margin: 0; padding: 0; border: 0; }
+  fieldset { margin: 0 0 1rem; padding: 0.75rem 1rem 0.25rem; border: 1px solid var(--borde); border-radius: 6px; }
+  legend { padding: 0 0.4rem; color: var(--suave); }
+  .check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; color: #fff; }
+  .check input { width: 1.2rem; height: 1.2rem; margin: 0; }
+  .check small { color: var(--suave); }
+  button { width: 100%; padding: 1rem; font: inherit; font-weight: 700; color: #062417; background: var(--claro); border: 0; border-radius: 6px; }
+  button:disabled { opacity: 0.6; }
+  #estado { min-height: 1.5rem; margin: 1rem 0; }
+  #estado a { color: var(--claro); }
+  .error { color: #ffb4a8; }
+  details { margin-top: 1.5rem; padding: 0.75rem 1rem 0; border: 1px solid var(--borde); border-radius: 6px; }
+  summary { margin-bottom: 0.75rem; cursor: pointer; color: var(--suave); }
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><h1>Publicar nota</h1></header>
+<main>
+  <form id="form" novalidate>
+    <label class="foto" for="foto"><img id="vista" alt="Vista previa de la foto" hidden><span id="fotoTexto">Tocá para elegir una foto</span></label>
+    <input id="foto" type="file" accept="image/*" hidden>
+
+    <label>Sección
+      <select id="categoria">
+        <option>Entrevistas</option>
+        <option>Fútbol</option>
+        <option>Básquetbol</option>
+        <option>Otros deportes</option>
+      </select>
+    </label>
+    <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
+    <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
+    <label>Texto (dejá una línea en blanco entre párrafos) <textarea id="texto" rows="9"></textarea></label>
+    <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
+
+    <fieldset>
+      <legend>Publicar en</legend>
+      <label class="check"><input type="checkbox" checked disabled> Web</label>
+      <label class="check"><input type="checkbox" disabled> Instagram <small>(próximamente)</small></label>
+      <label class="check"><input type="checkbox" disabled> X <small>(próximamente)</small></label>
+    </fieldset>
+
+    <button id="enviar" type="submit">Publicar</button>
+    <p id="estado" role="status" aria-live="polite"></p>
+  </form>
+
+  <details id="conexion">
+    <summary>Conexión</summary>
+    <label>Dirección del servicio <input id="url" inputmode="url" placeholder="https://...workers.dev" autocomplete="off"></label>
+    <label>Clave de la app <input id="clave" type="password" autocomplete="off"></label>
+  </details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
