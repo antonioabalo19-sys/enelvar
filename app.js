@@ -29,11 +29,14 @@ function imagen(n) {
     const img = el("img");
     img.src = n.imagen;
     img.alt = n.titulo;
+    img.width = 1080;
+    img.height = 1440;
     img.loading = "lazy";
     return img;
   }
+  // Sin foto: se muestra el título para que la nota se pueda identificar.
   const vacia = el("div", "sin-imagen");
-  vacia.setAttribute("aria-hidden", "true");
+  vacia.append(el("span", null, n.titulo));
   return vacia;
 }
 
@@ -118,23 +121,26 @@ async function cargar() {
   return notas.sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
-function tarjeta(n, grande) {
-  const a = enlace("", "nota.html?id=" + encodeURIComponent(n.id), "tarjeta" + (grande ? " grande" : ""));
-  const cuerpo = el("div", "cuerpo");
-  cuerpo.append(
-    el("span", "cat", n.categoria),
-    el(grande ? "h2" : "h3", null, n.titulo),
-    el("p", "resumen", n.resumen || ""),
-    el("time", "fecha", fecha(n.fecha))
-  );
-  a.append(imagen(n), cuerpo);
+function tarjeta(n, principal) {
+  const a = enlace("", "nota.html?id=" + encodeURIComponent(n.id), "tarjeta" + (principal ? " principal" : ""));
+  a.append(imagen(n));
+  if (n.video) {
+    const play = el("span", "play");
+    play.setAttribute("aria-hidden", "true");
+    a.append(play);
+  }
   return a;
 }
 
-function item(n) {
-  const a = enlace("", "nota.html?id=" + encodeURIComponent(n.id), "item");
-  a.append(el("span", "cat", n.categoria), el("h3", null, n.titulo), el("time", "fecha", fecha(n.fecha)));
-  return a;
+function bloque(titulo, notas, clase, verTodas, principal) {
+  const b = el("section", "bloque" + (clase ? " " + clase : ""));
+  const cab = el("div", "bloque-cab");
+  cab.append(el("h2", null, titulo));
+  if (verTodas) cab.append(enlace("Ver todas", urlCat(verTodas), "ver"));
+  const g = el("div", "grilla" + (principal ? " portada" : ""));
+  notas.forEach((n, i) => g.append(tarjeta(n, principal && i === 0)));
+  b.append(cab, g);
+  return b;
 }
 
 async function inicio() {
@@ -161,31 +167,29 @@ async function inicio() {
       main.append(el("p", "vacio", "Todavía no hay notas publicadas."));
       return;
     }
-    const [principal, ...resto] = todas;
-    const portada = el("section", "portada");
-    portada.append(tarjeta(principal, true));
-    if (resto.length) {
-      const panel = el("aside", "ultimo");
-      panel.append(el("h2", null, "Lo último"));
-      resto.slice(0, 4).forEach((n) => panel.append(item(n)));
-      portada.append(panel);
-    }
-    main.append(portada);
-
+    const ultimas = todas.slice(0, 5);
+    main.append(bloque("Lo último", ultimas, "", null, ultimas.length === 5));
     CATEGORIAS.forEach((c) => {
-      const lista = todas.filter((n) => n.categoria === c).slice(0, 3);
-      if (!lista.length) return;
-      const bloque = el("section", "bloque" + (c === "Entrevistas" ? " entrevistas" : ""));
-      const cab = el("div", "bloque-cab");
-      cab.append(el("h2", null, c), enlace("Ver todas", urlCat(c), "ver"));
-      const g = el("div", "grilla");
-      lista.forEach((n) => g.append(tarjeta(n)));
-      bloque.append(cab, g);
-      main.append(bloque);
+      const lista = todas.filter((n) => n.categoria === c).slice(0, 4);
+      if (lista.length) main.append(bloque(c, lista, c === "Entrevistas" ? "entrevistas" : "", c, false));
     });
   } catch (e) {
     main.replaceChildren(el("p", "vacio", "No se pudieron cargar las notas. Recargá la página."));
   }
+}
+
+function ampliar(n) {
+  const d = el("dialog", "visor");
+  const img = el("img");
+  img.src = n.imagen;
+  img.alt = n.titulo;
+  const x = el("button", "cerrar", "Cerrar");
+  x.type = "button";
+  d.append(img, x);
+  d.addEventListener("click", () => d.close());
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d);
+  d.showModal();
 }
 
 async function nota() {
@@ -199,8 +203,21 @@ async function nota() {
     }
     document.title = n.titulo + " | En el VAR";
     const art = el("article", "nota");
-    art.append(el("span", "cat", n.categoria), el("h1", null, n.titulo), el("time", "fecha", fecha(n.fecha)));
+    // Con foto, el título ya está en la imagen: queda solo para lectores de pantalla.
+    art.append(el("h1", n.imagen ? "solo-lectores" : "titulo-nota", n.titulo));
 
+    const grid = el("div", "nota-grid" + (n.imagen ? "" : " sin-foto"));
+    if (n.imagen) {
+      const boton = el("button", "foto-nota");
+      boton.type = "button";
+      boton.setAttribute("aria-label", "Ampliar la imagen");
+      boton.append(imagen(n));
+      boton.addEventListener("click", () => ampliar(n));
+      grid.append(boton);
+    }
+
+    const col = el("div", "nota-texto");
+    col.append(el("time", "fecha", fecha(n.fecha)));
     if (n.video && /^[\w-]{11}$/.test(n.video)) {
       const caja = el("div", "video");
       const f = el("iframe");
@@ -209,13 +226,11 @@ async function nota() {
       f.allowFullscreen = true;
       f.loading = "lazy";
       caja.append(f);
-      art.append(caja);
-    } else {
-      art.append(imagen(n));
+      col.append(caja);
     }
-
-    (n.texto || []).forEach((p) => art.append(el("p", null, p)));
-    art.append(enlace("Volver a la portada", "index.html", "volver"));
+    (n.texto || []).forEach((p) => col.append(el("p", null, p)));
+    grid.append(col);
+    art.append(grid, enlace("Volver a la portada", "index.html", "volver"));
     main.replaceChildren(art);
   } catch (e) {
     main.replaceChildren(el("p", "vacio", "No se pudo cargar la nota. Recargá la página."));
