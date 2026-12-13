@@ -21,8 +21,8 @@
   input, select, textarea { display: block; width: 100%; margin-top: 0.3rem; padding: 0.8rem; font: inherit; color: #fff; background: var(--campo); border: 1px solid var(--borde); border-radius: 6px; }
   textarea { resize: vertical; }
   :focus-visible { outline: 3px solid var(--claro); outline-offset: 2px; }
-  .foto { display: flex; align-items: center; justify-content: center; min-height: 11rem; margin-bottom: 1rem; padding: 0; overflow: hidden; text-align: center; border: 2px dashed var(--borde); border-radius: 6px; background: var(--campo); cursor: pointer; }
-  .foto img { display: block; width: 100%; max-height: 18rem; object-fit: cover; margin: 0; padding: 0; border: 0; }
+  .foto { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; width: min(100%, 15rem); margin: 0 auto 1rem; padding: 0; overflow: hidden; text-align: center; border: 2px dashed var(--borde); border-radius: 6px; background: var(--campo); cursor: pointer; }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; padding: 0; border: 0; }
   fieldset { margin: 0 0 1rem; padding: 0.75rem 1rem 0.25rem; border: 1px solid var(--borde); border-radius: 6px; }
   legend { padding: 0 0.4rem; color: var(--suave); }
   .check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; color: #fff; }
@@ -41,7 +41,7 @@
 <header><img src="icon-192.png" alt=""><h1>Publicar nota</h1></header>
 <main>
   <form id="form" novalidate>
-    <label class="foto" for="foto"><img id="vista" alt="Vista previa de la foto" hidden><span id="fotoTexto">Tocá para elegir una foto</span></label>
+    <label class="foto" for="foto"><img id="vista" alt="Vista previa de la foto" hidden><span id="fotoTexto">Tocá para elegir la imagen<br><small>Se ajusta a 1080 × 1440 (3:4)</small></span></label>
     <input id="foto" type="file" accept="image/*" hidden>
 
     <label>Sección
@@ -52,8 +52,7 @@
         <option>Otros deportes</option>
       </select>
     </label>
-    <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
-    <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
+    <label>Título (va en la imagen; acá sirve para ordenar y para accesibilidad) <input id="titulo" maxlength="150" autocomplete="off"></label>
     <label>Texto (dejá una línea en blanco entre párrafos) <textarea id="texto" rows="9"></textarea></label>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
 
