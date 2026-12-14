@@ -1,5 +1,17 @@
 [
   {
+    "id": 10,
+    "titulo": "Peñarol contrato a Marcelo Mendez",
+    "fecha": "2026-12-14",
+    "categoria": "Fútbol",
+    "resumen": "Pelado puto",
+    "imagen": "imagenes/notas/10.jpg",
+    "video": "",
+    "texto": [
+      "Aguante el bolso"
+    ]
+  },
+  {
     "id": 9,
     "titulo": "Marcelo Mendez nuevo tecnico de Peñarol",
     "fecha": "2026-12-14",
