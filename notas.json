@@ -1,5 +1,17 @@
 [
   {
+    "id": 9,
+    "titulo": "Marcelo Mendez nuevo tecnico de Peñarol",
+    "fecha": "2026-12-14",
+    "categoria": "Fútbol",
+    "resumen": "Peñarol contrato al dolape",
+    "imagen": "imagenes/notas/9.jpg",
+    "video": "",
+    "texto": [
+      "Aguante el bolso"
+    ]
+  },
+  {
     "id": 8,
     "titulo": "Maxi Olivera perro",
     "fecha": "2026-12-13",
