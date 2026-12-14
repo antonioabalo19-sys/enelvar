@@ -1,5 +1,4 @@
 const $ = (id) => document.getElementById(id);
-let fotoBase64 = "";
 
 function guardado(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
 function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
@@ -19,47 +18,219 @@ function idVideo(t) {
   return /^[\w-]{11}$/.test(t) ? t : null;
 }
 
-async function prepararFoto(archivo) {
-  const bmp = await createImageBitmap(archivo);
-  const ancho = Math.min(1600, bmp.width);
-  const alto = Math.round((bmp.height * ancho) / bmp.width);
-  const c = document.createElement("canvas");
-  c.width = ancho;
-  c.height = alto;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, ancho, alto);
-  ctx.drawImage(bmp, 0, 0, ancho, alto);
-  const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.82));
-  const b64 = await new Promise((ok, no) => {
+function aBase64(blob) {
+  return new Promise((ok, no) => {
     const r = new FileReader();
     r.onload = () => ok(String(r.result).split(",")[1]);
     r.onerror = no;
     r.readAsDataURL(blob);
   });
-  return { blob, b64 };
 }
 
+/* ---------- Editor de encuadre ---------- */
+const lienzo = $("lienzo");
+const ctx = lienzo.getContext("2d");
+const ed = { img: null, s: 1, min: 1, max: 4, ox: 0, oy: 0, W: 0, H: 0, resolver: null };
+const punteros = new Map();
+let distAnterior = 0;
+
+function limitar() {
+  const cw = lienzo.width, ch = lienzo.height;
+  const w = ed.img.width * ed.s, h = ed.img.height * ed.s;
+  ed.ox = w >= cw ? Math.min(0, Math.max(cw - w, ed.ox)) : Math.min(cw - w, Math.max(0, ed.ox));
+  ed.oy = h >= ch ? Math.min(0, Math.max(ch - h, ed.oy)) : Math.min(ch - h, Math.max(0, ed.oy));
+}
+
+function dibujar() {
+  const cw = lienzo.width, ch = lienzo.height;
+  ctx.fillStyle = $("fondo").value;
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(ed.img, ed.ox, ed.oy, ed.img.width * ed.s, ed.img.height * ed.s);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1; i < 3; i++) {
+    ctx.moveTo((cw * i) / 3, 0); ctx.lineTo((cw * i) / 3, ch);
+    ctx.moveTo(0, (ch * i) / 3); ctx.lineTo(cw, (ch * i) / 3);
+  }
+  ctx.stroke();
+  $("zoom").value = Math.round(((ed.s - ed.min) / (ed.max - ed.min)) * 1000);
+}
+
+function zoomA(s2, cx, cy) {
+  s2 = Math.min(ed.max, Math.max(ed.min, s2));
+  const r = s2 / ed.s;
+  ed.ox = cx - (cx - ed.ox) * r;
+  ed.oy = cy - (cy - ed.oy) * r;
+  ed.s = s2;
+  limitar();
+  dibujar();
+}
+
+function aLienzo(x, y) {
+  const r = lienzo.getBoundingClientRect();
+  const k = lienzo.width / r.width;
+  return [(x - r.left) * k, (y - r.top) * k];
+}
+
+function datosPinza() {
+  const [a, b] = [...punteros.values()];
+  return { dist: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+}
+
+lienzo.addEventListener("pointerdown", (e) => {
+  lienzo.setPointerCapture(e.pointerId);
+  punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  distAnterior = punteros.size === 2 ? datosPinza().dist : 0;
+});
+lienzo.addEventListener("pointermove", (e) => {
+  const previo = punteros.get(e.pointerId);
+  if (!previo || !ed.img) return;
+  punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (punteros.size === 1) {
+    const k = lienzo.width / lienzo.getBoundingClientRect().width;
+    ed.ox += (e.clientX - previo.x) * k;
+    ed.oy += (e.clientY - previo.y) * k;
+    limitar();
+    dibujar();
+  } else if (punteros.size === 2) {
+    const p = datosPinza();
+    if (distAnterior) {
+      const [cx, cy] = aLienzo(p.cx, p.cy);
+      zoomA(ed.s * (p.dist / distAnterior), cx, cy);
+    }
+    distAnterior = p.dist;
+  }
+});
+function soltar(e) { punteros.delete(e.pointerId); distAnterior = 0; }
+lienzo.addEventListener("pointerup", soltar);
+lienzo.addEventListener("pointercancel", soltar);
+lienzo.addEventListener("wheel", (e) => {
+  if (!ed.img) return;
+  e.preventDefault();
+  const [cx, cy] = aLienzo(e.clientX, e.clientY);
+  zoomA(ed.s * (e.deltaY < 0 ? 1.1 : 1 / 1.1), cx, cy);
+}, { passive: false });
+$("zoom").addEventListener("input", () => {
+  const s2 = ed.min + ((ed.max - ed.min) * $("zoom").value) / 1000;
+  zoomA(s2, lienzo.width / 2, lienzo.height / 2);
+});
+$("fondo").addEventListener("change", () => ed.img && dibujar());
+
+async function abrirEditor(archivo, W, H) {
+  const bmp = await createImageBitmap(archivo);
+  ed.img = bmp;
+  ed.W = W;
+  ed.H = H;
+  lienzo.width = W >= H ? 960 : 720;
+  lienzo.height = Math.round((lienzo.width * H) / W);
+  const cover = Math.max(lienzo.width / bmp.width, lienzo.height / bmp.height);
+  ed.min = Math.min(lienzo.width / bmp.width, lienzo.height / bmp.height);
+  ed.max = cover * 4;
+  ed.s = cover;
+  ed.ox = (lienzo.width - bmp.width * cover) / 2;
+  ed.oy = (lienzo.height - bmp.height * cover) / 2;
+  $("editor").hidden = false;
+  document.body.style.overflow = "hidden";
+  dibujar();
+  return new Promise((res) => { ed.resolver = res; });
+}
+
+function cerrarEditor(resultado) {
+  $("editor").hidden = true;
+  document.body.style.overflow = "";
+  const res = ed.resolver;
+  ed.resolver = null;
+  ed.img = null;
+  if (res) res(resultado);
+}
+
+$("edCancelar").addEventListener("click", () => cerrarEditor(null));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("editor").hidden) cerrarEditor(null); });
+$("edListo").addEventListener("click", async () => {
+  if (!ed.img) return;
+  const c = document.createElement("canvas");
+  c.width = ed.W;
+  c.height = ed.H;
+  const k = ed.W / lienzo.width;
+  const x = c.getContext("2d");
+  x.fillStyle = $("fondo").value;
+  x.fillRect(0, 0, ed.W, ed.H);
+  x.imageSmoothingQuality = "high";
+  x.drawImage(ed.img, ed.ox * k, ed.oy * k, ed.img.width * ed.s * k, ed.img.height * ed.s * k);
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+  cerrarEditor({ b64: await aBase64(blob), url: URL.createObjectURL(blob) });
+});
+
+/* ---------- Las dos imágenes: web e Instagram ---------- */
+const slots = {
+  web: { P: "Web", archivo: null, b64: "", url: "", tam: () => [1600, 900] },
+  ig: { P: "Ig", archivo: null, b64: "", url: "", tam: () => ($("formatoIg").value === "1:1" ? [1080, 1080] : [1080, 1350]) }
+};
+
+function mostrar(clave) {
+  const s = slots[clave];
+  const hay = Boolean(s.b64);
+  $("img" + s.P).hidden = !hay;
+  $("txt" + s.P).hidden = hay;
+  if (hay) $("img" + s.P).src = s.url;
+  $("editar" + s.P).hidden = !hay;
+  $("quitar" + s.P).hidden = !hay;
+  $("usarWeb").hidden = !slots.web.archivo;
+}
+
+function vaciar(clave) {
+  const s = slots[clave];
+  if (s.url) URL.revokeObjectURL(s.url);
+  s.archivo = null;
+  s.b64 = "";
+  s.url = "";
+  mostrar(clave);
+}
+
+async function encuadrar(clave, archivo) {
+  const s = slots[clave];
+  const [W, H] = s.tam();
+  let r;
+  try {
+    r = await abrirEditor(archivo, W, H);
+  } catch (e) {
+    mensaje("No se pudo abrir la imagen. Probá con otra.", true);
+    return;
+  }
+  if (!r) return;
+  if (s.url) URL.revokeObjectURL(s.url);
+  s.archivo = archivo;
+  s.b64 = r.b64;
+  s.url = r.url;
+  mensaje("");
+  mostrar(clave);
+}
+
+["web", "ig"].forEach((clave) => {
+  const P = slots[clave].P;
+  $("vista" + P).addEventListener("click", () => $("archivo" + P).click());
+  $("archivo" + P).addEventListener("change", () => {
+    const f = $("archivo" + P).files[0];
+    $("archivo" + P).value = "";
+    if (f) encuadrar(clave, f);
+  });
+  $("editar" + P).addEventListener("click", () => slots[clave].archivo && encuadrar(clave, slots[clave].archivo));
+  $("quitar" + P).addEventListener("click", () => vaciar(clave));
+});
+$("usarWeb").addEventListener("click", () => slots.web.archivo && encuadrar("ig", slots.web.archivo));
+$("formatoIg").addEventListener("change", () => {
+  $("vistaIg").style.aspectRatio = $("formatoIg").value === "1:1" ? "1 / 1" : "4 / 5";
+  if (slots.ig.archivo) encuadrar("ig", slots.ig.archivo);
+  else vaciar("ig");
+});
+
+/* ---------- Conexión y envío ---------- */
 $("url").value = guardado("ev_url");
 $("clave").value = guardado("ev_clave");
 if (!$("url").value || !$("clave").value) $("conexion").open = true;
 $("url").addEventListener("change", () => guardar("ev_url", $("url").value.trim()));
 $("clave").addEventListener("change", () => guardar("ev_clave", $("clave").value));
-
-$("foto").addEventListener("change", async () => {
-  const archivo = $("foto").files[0];
-  if (!archivo) return;
-  try {
-    const { blob, b64 } = await prepararFoto(archivo);
-    fotoBase64 = b64;
-    $("vista").src = URL.createObjectURL(blob);
-    $("vista").hidden = false;
-    $("fotoTexto").hidden = true;
-  } catch (e) {
-    fotoBase64 = "";
-    mensaje("No se pudo leer la foto. Probá con otra.", true);
-  }
-});
 
 $("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
@@ -82,7 +253,13 @@ $("form").addEventListener("submit", async (ev) => {
     const r = await fetch(url + "/publicar", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + clave },
-      body: JSON.stringify({ titulo, texto, resumen: $("resumen").value.trim(), categoria: $("categoria").value, video, imagen: fotoBase64 })
+      body: JSON.stringify({
+        titulo, texto, video,
+        resumen: $("resumen").value.trim(),
+        categoria: $("categoria").value,
+        imagen: slots.web.b64,
+        imagenInstagram: slots.ig.b64
+      })
     });
     const datos = await r.json();
     if (!r.ok || !datos.ok) throw new Error(datos.error || "No se pudo publicar");
@@ -93,9 +270,9 @@ $("form").addEventListener("submit", async (ev) => {
     a.textContent = "Ver la nota";
     e.append(a);
     $("form").reset();
-    fotoBase64 = "";
-    $("vista").hidden = true;
-    $("fotoTexto").hidden = false;
+    vaciar("web");
+    vaciar("ig");
+    $("vistaIg").style.aspectRatio = "4 / 5";
   } catch (err) {
     mensaje("Error: " + err.message, true);
   } finally {

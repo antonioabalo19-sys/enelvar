@@ -16,33 +16,74 @@
   header { display: flex; align-items: center; gap: 0.75rem; padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem; background: #062417; border-bottom: 3px solid var(--claro); }
   header img { width: 44px; height: 44px; border-radius: 50%; }
   h1 { font-size: 1.3rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
+  h2 small { font-weight: 400; color: var(--suave); }
   main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
   label { display: block; margin-bottom: 1rem; color: var(--suave); font-size: 0.95rem; }
   input, select, textarea { display: block; width: 100%; margin-top: 0.3rem; padding: 0.8rem; font: inherit; color: #fff; background: var(--campo); border: 1px solid var(--borde); border-radius: 6px; }
   textarea { resize: vertical; }
   :focus-visible { outline: 3px solid var(--claro); outline-offset: 2px; }
-  .foto { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; width: min(100%, 15rem); margin: 0 auto 1rem; padding: 0; overflow: hidden; text-align: center; border: 2px dashed var(--borde); border-radius: 6px; background: var(--campo); cursor: pointer; }
-  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; padding: 0; border: 0; }
+  button { width: 100%; padding: 1rem; font: inherit; font-weight: 700; color: #062417; background: var(--claro); border: 0; border-radius: 6px; }
+  button:disabled { opacity: 0.6; }
+  button.sec { width: auto; padding: 0.6rem 1rem; color: #fff; background: transparent; border: 1px solid var(--borde); font-weight: 400; }
+  .slot { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--borde); border-radius: 6px; }
+  .vista { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; overflow: hidden; color: var(--suave); font-weight: 400; text-align: center; background: var(--campo); border: 2px dashed var(--borde); }
+  .vista.ig { max-width: 17rem; margin: 0 auto; }
+  .vista img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .chica { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--suave); }
   fieldset { margin: 0 0 1rem; padding: 0.75rem 1rem 0.25rem; border: 1px solid var(--borde); border-radius: 6px; }
   legend { padding: 0 0.4rem; color: var(--suave); }
   .check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; color: #fff; }
   .check input { width: 1.2rem; height: 1.2rem; margin: 0; }
   .check small { color: var(--suave); }
-  button { width: 100%; padding: 1rem; font: inherit; font-weight: 700; color: #062417; background: var(--claro); border: 0; border-radius: 6px; }
-  button:disabled { opacity: 0.6; }
   #estado { min-height: 1.5rem; margin: 1rem 0; }
   #estado a { color: var(--claro); }
   .error { color: #ffb4a8; }
   details { margin-top: 1.5rem; padding: 0.75rem 1rem 0; border: 1px solid var(--borde); border-radius: 6px; }
   summary { margin-bottom: 0.75rem; cursor: pointer; color: var(--suave); }
+
+  /* Editor de encuadre */
+  #editor { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--fondo); }
+  .editor-barra { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 1rem 0.6rem; background: #062417; }
+  #edListo { width: auto; padding: 0.6rem 1.2rem; }
+  .editor-cuerpo { flex: 1; width: 100%; max-width: 34rem; margin: 0 auto; padding: 1rem; overflow: auto; }
+  #lienzo { display: block; max-width: 100%; max-height: 56dvh; margin: 0 auto 1rem; border: 2px solid var(--claro); border-radius: 4px; background: #000; cursor: grab; touch-action: none; }
+  input[type="range"] { padding: 0; }
 </style>
 </head>
 <body>
 <header><img src="icon-192.png" alt=""><h1>Publicar nota</h1></header>
 <main>
   <form id="form" novalidate>
-    <label class="foto" for="foto"><img id="vista" alt="Vista previa de la foto" hidden><span id="fotoTexto">Tocá para elegir la imagen<br><small>Se ajusta a 1080 × 1440 (3:4)</small></span></label>
-    <input id="foto" type="file" accept="image/*" hidden>
+
+    <section class="slot">
+      <h2>Imagen para la web <small>16:9 · 1600 × 900</small></h2>
+      <button type="button" class="vista" id="vistaWeb" style="aspect-ratio: 16 / 9"><img id="imgWeb" alt="Vista previa de la imagen para la web" hidden><span id="txtWeb">Tocá para elegir la imagen</span></button>
+      <input id="archivoWeb" type="file" accept="image/*" hidden>
+      <div class="acciones">
+        <button type="button" class="sec" id="editarWeb" hidden>Encuadrar de nuevo</button>
+        <button type="button" class="sec" id="quitarWeb" hidden>Quitar</button>
+      </div>
+    </section>
+
+    <section class="slot">
+      <h2>Imagen para Instagram</h2>
+      <label>Formato
+        <select id="formatoIg">
+          <option value="4:5">Vertical 4:5 · 1080 × 1350</option>
+          <option value="1:1">Cuadrada 1:1 · 1080 × 1080</option>
+        </select>
+      </label>
+      <button type="button" class="vista ig" id="vistaIg" style="aspect-ratio: 4 / 5"><img id="imgIg" alt="Vista previa de la imagen para Instagram" hidden><span id="txtIg">Tocá para elegir la imagen</span></button>
+      <input id="archivoIg" type="file" accept="image/*" hidden>
+      <div class="acciones">
+        <button type="button" class="sec" id="usarWeb" hidden>Usar la foto original de la web</button>
+        <button type="button" class="sec" id="editarIg" hidden>Encuadrar de nuevo</button>
+        <button type="button" class="sec" id="quitarIg" hidden>Quitar</button>
+      </div>
+      <p class="chica">Se guarda junto con la nota. La publicación en Instagram se activa en la próxima etapa.</p>
+    </section>
 
     <label>Sección
       <select id="categoria">
@@ -52,7 +93,8 @@
         <option>Otros deportes</option>
       </select>
     </label>
-    <label>Título (va en la imagen; acá sirve para ordenar y para accesibilidad) <input id="titulo" maxlength="150" autocomplete="off"></label>
+    <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
+    <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
     <label>Texto (dejá una línea en blanco entre párrafos) <textarea id="texto" rows="9"></textarea></label>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
 
@@ -73,6 +115,26 @@
     <label>Clave de la app <input id="clave" type="password" autocomplete="off"></label>
   </details>
 </main>
+
+<div id="editor" role="dialog" aria-modal="true" aria-label="Encuadrar imagen" hidden>
+  <div class="editor-barra">
+    <button type="button" class="sec" id="edCancelar">Cancelar</button>
+    <strong>Encuadrar imagen</strong>
+    <button type="button" id="edListo">Listo</button>
+  </div>
+  <div class="editor-cuerpo">
+    <canvas id="lienzo" width="960" height="540"></canvas>
+    <label>Zoom <input id="zoom" type="range" min="0" max="1000" value="0"></label>
+    <label>Fondo si sobra espacio
+      <select id="fondo">
+        <option value="#ffffff">Blanco</option>
+        <option value="#000000">Negro</option>
+        <option value="#0a3622">Verde</option>
+      </select>
+    </label>
+    <p class="chica">Arrastrá la imagen para moverla y usá el zoom (o pellizcá con dos dedos) para encuadrar. Lo que ves dentro del marco es lo que se publica.</p>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
