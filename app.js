@@ -1,7 +1,4 @@
 const CATEGORIAS = ["Entrevistas", "Fútbol", "Básquetbol", "Otros deportes"];
-// Completá con tus links para que aparezcan en el pie de página. Dejalo vacío ("") para ocultarlos.
-const REDES = { instagram: "", x: "", email: "" };
-
 const params = new URLSearchParams(location.search);
 const pagina = document.body.dataset.pagina;
 
@@ -10,12 +7,6 @@ function el(tag, clase, texto) {
   if (clase) e.className = clase;
   if (texto) e.textContent = texto;
   return e;
-}
-
-function enlace(texto, href, clase) {
-  const a = el("a", clase, texto);
-  a.href = href;
-  return a;
 }
 
 function fecha(iso) {
@@ -29,89 +20,42 @@ function imagen(n) {
     const img = el("img");
     img.src = n.imagen;
     img.alt = n.titulo;
-    img.width = 1080;
-    img.height = 1440;
     img.loading = "lazy";
     return img;
   }
-  // Sin foto: se muestra el título para que la nota se pueda identificar.
   const vacia = el("div", "sin-imagen");
-  vacia.append(el("span", null, n.titulo));
+  vacia.setAttribute("aria-hidden", "true");
   return vacia;
 }
 
-function urlCat(c) {
-  return "index.html?cat=" + encodeURIComponent(c);
-}
-
 function cabecera() {
-  const cab = document.getElementById("cabecera");
-
-  const hoy = new Date().toLocaleDateString("es-UY", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const barra = el("div", "barra");
-  const bi = el("div", "interior");
-  bi.append(el("span", null, hoy.charAt(0).toUpperCase() + hoy.slice(1)), el("span", "lema", "Noticias y entrevistas deportivas"));
-  barra.append(bi);
-
-  const marca = enlace("", "index.html", "marca");
-  const texto = el("span");
-  texto.append("En el ", el("span", "var", "VAR"));
+  const marca = el("a", "marca");
+  marca.href = "index.html";
+  const nombre = el("span");
+  nombre.append("En el ", el("span", "var", "VAR"));
   const logo = el("img", "logo");
   logo.src = "imagenes/logo.png";
   logo.alt = "En el VAR";
   logo.onerror = () => logo.remove();
-  marca.append(logo, texto);
-  const mast = el("div", "mast");
-  const mi = el("div", "interior");
-  mi.append(marca);
-  mast.append(mi);
+  marca.append(logo, nombre);
 
-  const menu = el("nav", "menu");
+  const menu = el("nav");
   menu.setAttribute("aria-label", "Secciones");
-  const mni = el("div", "interior");
   const actual = params.get("cat") || "";
-  [["Inicio", ""]].concat(CATEGORIAS.map((c) => [c, c])).forEach(([t, c]) => {
-    const a = enlace(t, c ? urlCat(c) : "index.html", c === "Entrevistas" ? "destacada" : undefined);
-    if (pagina === "inicio" && c === actual) a.setAttribute("aria-current", "page");
-    mni.append(a);
+  [["Inicio", ""]].concat(CATEGORIAS.map((c) => [c, c])).forEach(([etiqueta, cat]) => {
+    const a = el("a", cat === "Entrevistas" ? "destacada" : null, etiqueta);
+    a.href = cat ? "index.html?cat=" + encodeURIComponent(cat) : "index.html";
+    if (pagina === "inicio" && cat === actual) a.setAttribute("aria-current", "page");
+    menu.append(a);
   });
-  menu.append(mni);
 
-  cab.append(barra, mast, menu);
-}
+  const interior = el("div", "interior");
+  interior.append(marca, menu);
+  document.getElementById("cabecera").append(interior);
 
-function pie() {
-  const p = document.getElementById("pie");
-  const cols = el("div", "interior columnas");
-
-  const c1 = el("div");
-  const logo = el("img", "logo-pie");
-  logo.src = "imagenes/logo.png";
-  logo.alt = "";
-  logo.onerror = () => logo.remove();
-  c1.append(logo, el("p", "pie-nombre", "En el VAR"), el("p", null, "Noticias y entrevistas deportivas."));
-
-  const c2 = el("div");
-  c2.append(el("h3", null, "Secciones"));
-  CATEGORIAS.forEach((c) => c2.append(enlace(c, urlCat(c))));
-  cols.append(c1, c2);
-
-  const redes = [];
-  if (REDES.instagram) redes.push(["Instagram", REDES.instagram]);
-  if (REDES.x) redes.push(["X", REDES.x]);
-  if (REDES.email) redes.push(["Contacto", "mailto:" + REDES.email]);
-  if (redes.length) {
-    const c3 = el("div");
-    c3.append(el("h3", null, "Seguinos"));
-    redes.forEach(([t, u]) => {
-      const a = enlace(t, u);
-      a.rel = "noopener";
-      c3.append(a);
-    });
-    cols.append(c3);
-  }
-
-  p.append(cols, el("div", "base", "© " + new Date().getFullYear() + " En el VAR. Todos los derechos reservados."));
+  const pie = el("div", "interior");
+  pie.textContent = "© " + new Date().getFullYear() + " En el VAR. Noticias y entrevistas deportivas.";
+  document.getElementById("pie").append(pie);
 }
 
 async function cargar() {
@@ -121,75 +65,43 @@ async function cargar() {
   return notas.sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
-function tarjeta(n, principal) {
-  const a = enlace("", "nota.html?id=" + encodeURIComponent(n.id), "tarjeta" + (principal ? " principal" : ""));
-  a.append(imagen(n));
-  if (n.video) {
-    const play = el("span", "play");
-    play.setAttribute("aria-hidden", "true");
-    a.append(play);
-  }
+function tarjeta(n, grande) {
+  const a = el("a", "tarjeta" + (grande ? " grande" : ""));
+  a.href = "nota.html?id=" + encodeURIComponent(n.id);
+  const cuerpo = el("div", "cuerpo");
+  cuerpo.append(
+    el("span", "cat", n.categoria),
+    el(grande ? "h2" : "h3", null, n.titulo),
+    el("p", "resumen", n.resumen || ""),
+    el("time", "fecha", fecha(n.fecha))
+  );
+  a.append(imagen(n), cuerpo);
   return a;
-}
-
-function bloque(titulo, notas, clase, verTodas, principal) {
-  const b = el("section", "bloque" + (clase ? " " + clase : ""));
-  const cab = el("div", "bloque-cab");
-  cab.append(el("h2", null, titulo));
-  if (verTodas) cab.append(enlace("Ver todas", urlCat(verTodas), "ver"));
-  const g = el("div", "grilla" + (principal ? " portada" : ""));
-  notas.forEach((n, i) => g.append(tarjeta(n, principal && i === 0)));
-  b.append(cab, g);
-  return b;
 }
 
 async function inicio() {
   const main = document.getElementById("contenido");
   const cat = params.get("cat");
   try {
-    const todas = await cargar();
+    let notas = await cargar();
+    if (cat) notas = notas.filter((n) => n.categoria === cat);
     main.replaceChildren();
-
-    if (cat) {
-      main.append(el("h1", "titulo-seccion", cat));
-      const lista = todas.filter((n) => n.categoria === cat);
-      if (!lista.length) {
-        main.append(el("p", "vacio", "Todavía no hay notas en esta sección."));
-        return;
-      }
-      const g = el("section", "grilla");
-      lista.forEach((n) => g.append(tarjeta(n)));
-      main.append(g);
+    if (cat) main.append(el("h1", "titulo-seccion", cat));
+    if (!notas.length) {
+      main.append(el("p", "vacio", "Todavía no hay notas en esta sección."));
       return;
     }
-
-    if (!todas.length) {
-      main.append(el("p", "vacio", "Todavía no hay notas publicadas."));
-      return;
+    const [primera, ...resto] = notas;
+    main.append(tarjeta(primera, true));
+    if (resto.length) {
+      if (!cat) main.append(el("h2", "subtitulo", "Más notas"));
+      const grilla = el("section", "grilla");
+      resto.forEach((n) => grilla.append(tarjeta(n)));
+      main.append(grilla);
     }
-    const ultimas = todas.slice(0, 5);
-    main.append(bloque("Lo último", ultimas, "", null, ultimas.length === 5));
-    CATEGORIAS.forEach((c) => {
-      const lista = todas.filter((n) => n.categoria === c).slice(0, 4);
-      if (lista.length) main.append(bloque(c, lista, c === "Entrevistas" ? "entrevistas" : "", c, false));
-    });
   } catch (e) {
     main.replaceChildren(el("p", "vacio", "No se pudieron cargar las notas. Recargá la página."));
   }
-}
-
-function ampliar(n) {
-  const d = el("dialog", "visor");
-  const img = el("img");
-  img.src = n.imagen;
-  img.alt = n.titulo;
-  const x = el("button", "cerrar", "Cerrar");
-  x.type = "button";
-  d.append(img, x);
-  d.addEventListener("click", () => d.close());
-  d.addEventListener("close", () => d.remove());
-  document.body.append(d);
-  d.showModal();
 }
 
 async function nota() {
@@ -203,21 +115,8 @@ async function nota() {
     }
     document.title = n.titulo + " | En el VAR";
     const art = el("article", "nota");
-    // Con foto, el título ya está en la imagen: queda solo para lectores de pantalla.
-    art.append(el("h1", n.imagen ? "solo-lectores" : "titulo-nota", n.titulo));
+    art.append(el("span", "cat", n.categoria), el("h1", null, n.titulo), el("time", "fecha", fecha(n.fecha)));
 
-    const grid = el("div", "nota-grid" + (n.imagen ? "" : " sin-foto"));
-    if (n.imagen) {
-      const boton = el("button", "foto-nota");
-      boton.type = "button";
-      boton.setAttribute("aria-label", "Ampliar la imagen");
-      boton.append(imagen(n));
-      boton.addEventListener("click", () => ampliar(n));
-      grid.append(boton);
-    }
-
-    const col = el("div", "nota-texto");
-    col.append(el("time", "fecha", fecha(n.fecha)));
     if (n.video && /^[\w-]{11}$/.test(n.video)) {
       const caja = el("div", "video");
       const f = el("iframe");
@@ -226,11 +125,15 @@ async function nota() {
       f.allowFullscreen = true;
       f.loading = "lazy";
       caja.append(f);
-      col.append(caja);
+      art.append(caja);
+    } else {
+      art.append(imagen(n));
     }
-    (n.texto || []).forEach((p) => col.append(el("p", null, p)));
-    grid.append(col);
-    art.append(grid, enlace("Volver a la portada", "index.html", "volver"));
+
+    (n.texto || []).forEach((p) => art.append(el("p", null, p)));
+    const volver = el("a", "volver", "Volver a la portada");
+    volver.href = "index.html";
+    art.append(volver);
     main.replaceChildren(art);
   } catch (e) {
     main.replaceChildren(el("p", "vacio", "No se pudo cargar la nota. Recargá la página."));
@@ -238,5 +141,4 @@ async function nota() {
 }
 
 cabecera();
-pie();
 if (pagina === "nota") nota(); else inicio();
