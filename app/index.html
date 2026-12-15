@@ -28,7 +28,7 @@
   button.sec { width: auto; padding: 0.6rem 1rem; color: #fff; background: transparent; border: 1px solid var(--borde); font-weight: 400; }
   .slot { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--borde); border-radius: 6px; }
   .vista { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; overflow: hidden; color: var(--suave); font-weight: 400; text-align: center; background: var(--campo); border: 2px dashed var(--borde); }
-  .vista.ig { max-width: 17rem; margin: 0 auto; }
+  .vista.ig { max-width: 15rem; margin: 0 auto; }
   .vista img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
   .chica { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--suave); }
@@ -37,6 +37,7 @@
   .check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; color: #fff; }
   .check input { width: 1.2rem; height: 1.2rem; margin: 0; }
   .check small { color: var(--suave); }
+  .check.destacada { margin-bottom: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--claro); border-radius: 6px; background: var(--campo); }
   #estado { min-height: 1.5rem; margin: 1rem 0; }
   #estado a { color: var(--claro); }
   .error { color: #ffb4a8; }
@@ -68,14 +69,8 @@
     </section>
 
     <section class="slot">
-      <h2>Imagen para Instagram</h2>
-      <label>Formato
-        <select id="formatoIg">
-          <option value="4:5">Vertical 4:5 · 1080 × 1350</option>
-          <option value="1:1">Cuadrada 1:1 · 1080 × 1080</option>
-        </select>
-      </label>
-      <button type="button" class="vista ig" id="vistaIg" style="aspect-ratio: 4 / 5"><img id="imgIg" alt="Vista previa de la imagen para Instagram" hidden><span id="txtIg">Tocá para elegir la imagen</span></button>
+      <h2>Imagen para Instagram <small>3:4 · 1080 × 1440</small></h2>
+      <button type="button" class="vista ig" id="vistaIg" style="aspect-ratio: 3 / 4"><img id="imgIg" alt="Vista previa de la imagen para Instagram" hidden><span id="txtIg">Tocá para elegir la imagen</span></button>
       <input id="archivoIg" type="file" accept="image/*" hidden>
       <div class="acciones">
         <button type="button" class="sec" id="usarWeb" hidden>Usar la foto original de la web</button>
@@ -97,6 +92,8 @@
     <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
     <label>Texto (dejá una línea en blanco entre párrafos) <textarea id="texto" rows="9"></textarea></label>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
+
+    <label class="check destacada"><input type="checkbox" id="destacada"> Nota importante: va al encabezado de la portada</label>
 
     <fieldset>
       <legend>Publicar en</legend>
