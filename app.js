@@ -91,7 +91,14 @@ async function inicio() {
       main.append(el("p", "vacio", "Todavía no hay notas en esta sección."));
       return;
     }
-    const [primera, ...resto] = notas;
+    let primera, resto;
+    if (cat) {
+      [primera, ...resto] = notas;
+    } else {
+      // Portada: la nota marcada como importante más reciente (o la última nota) + 6 más.
+      primera = notas.find((n) => n.destacada) || notas[0];
+      resto = notas.filter((n) => n !== primera).slice(0, 6);
+    }
     main.append(tarjeta(primera, true));
     if (resto.length) {
       if (!cat) main.append(el("h2", "subtitulo", "Más notas"));
