@@ -27,6 +27,39 @@ function enlace(href, texto) {
   return a;
 }
 
+function filaLink(etiqueta, url) {
+  const fila = document.createElement("div");
+  fila.className = "fila-link";
+  const titulo = document.createElement("strong");
+  titulo.textContent = etiqueta;
+  const campo = document.createElement("input");
+  campo.type = "text";
+  campo.readOnly = true;
+  campo.setAttribute("value", url); // el formulario se reinicia después de publicar: así el link no se borra
+  campo.value = url;
+  campo.setAttribute("aria-label", "Link de " + etiqueta);
+  campo.addEventListener("focus", () => campo.select());
+  const copiar = document.createElement("button");
+  copiar.type = "button";
+  copiar.className = "sec";
+  copiar.textContent = "Copiar link";
+  copiar.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (err) {
+      campo.focus();
+      campo.select();
+      try { ok = document.execCommand("copy"); } catch (err2) { ok = false; }
+    }
+    copiar.textContent = ok ? "¡Copiado!" : "Mantené apretado el link para copiarlo";
+    setTimeout(() => { copiar.textContent = "Copiar link"; }, 2500);
+  });
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+  acciones.append(copiar, enlace(url, "Abrir"));
+  fila.append(titulo, campo, acciones);
+  return fila;
+}
+
 function aBase64(blob) {
   return new Promise((ok, no) => {
     const r = new FileReader();
@@ -275,20 +308,18 @@ $("form").addEventListener("submit", async (ev) => {
     if (!r.ok || !datos.ok) throw new Error(datos.error || "No se pudo publicar");
     const web = datos.canales.web;
     const ig = datos.canales.instagram;
-    const e = mensaje("");
-    e.append("Web: publicada (se ve en uno o dos minutos). ", enlace(web.url, "Ver la nota"));
-    if (ig) {
-      e.append(document.createElement("br"));
-      if (ig.ok) {
-        e.append("Instagram: publicada. ");
-        if (ig.permalink) e.append(enlace(ig.permalink, "Ver el post"));
-      } else {
-        const fallo = document.createElement("span");
-        fallo.className = "error";
-        fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
-        e.append(fallo);
-      }
+    const e = mensaje("¡Publicada! Estos son los links para copiar:");
+    e.append(filaLink("Web (se ve en uno o dos minutos)", web.url));
+    if (ig && ig.ok) {
+      if (ig.permalink) e.append(filaLink("Instagram", ig.permalink));
+      else e.append(document.createTextNode("Instagram: publicada (Instagram no devolvió el link; buscala en el perfil)."));
+    } else if (ig) {
+      const fallo = document.createElement("p");
+      fallo.className = "error";
+      fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
+      e.append(fallo);
     }
+    e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
     vaciar("web");
     vaciar("ig");

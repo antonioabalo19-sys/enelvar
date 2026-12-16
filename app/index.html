@@ -40,6 +40,9 @@
   .check.destacada { margin-bottom: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--claro); border-radius: 6px; background: var(--campo); }
   #estado { min-height: 1.5rem; margin: 1rem 0; }
   #estado a { color: var(--claro); }
+  .fila-link { margin: 0.9rem 0; }
+  .fila-link input { margin: 0.3rem 0 0.5rem; font-size: 0.9rem; }
+  .fila-link .acciones { margin-top: 0; align-items: center; }
   .error { color: #ffb4a8; }
   details { margin-top: 1.5rem; padding: 0.75rem 1rem 0; border: 1px solid var(--borde); border-radius: 6px; }
   summary { margin-bottom: 0.75rem; cursor: pointer; color: var(--suave); }
@@ -106,7 +109,7 @@
     </fieldset>
 
     <button id="enviar" type="submit">Publicar</button>
-    <p id="estado" role="status" aria-live="polite"></p>
+    <div id="estado" role="status" aria-live="polite"></div>
   </form>
 
   <details id="conexion">
@@ -116,7 +119,7 @@
     <button type="button" class="sec" id="probarIg">Probar conexión con Instagram</button>
     <p class="chica" id="resProbar" role="status" style="margin-bottom: 1rem"></p>
   </details>
-  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 4 · con Instagram</p>
+  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 5 · con Instagram</p>
 </main>
 
 <div id="editor" role="dialog" aria-modal="true" aria-label="Encuadrar imagen" hidden>
