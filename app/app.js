@@ -305,6 +305,7 @@ $("probarIg").addEventListener("click", async () => {
   const salida = $("resProbar");
   if (!url || !clave) { salida.textContent = "Completá la dirección del servicio y la clave."; return; }
   salida.textContent = "Probando…";
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
   try {
     const r = await fetch(url + "/instagram/probar", { method: "POST", headers: { Authorization: "Bearer " + clave } });
     const d = await r.json();
@@ -315,6 +316,7 @@ $("probarIg").addEventListener("click", async () => {
   } catch (err) {
     salida.textContent = "Error: " + err.message;
   }
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

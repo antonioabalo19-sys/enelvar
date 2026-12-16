@@ -1,4 +1,4 @@
-const V = "ev-app-1";
+const V = "ev-app-4";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "index.html", "app.js", "manifest.webmanifest", "icon-192.png"])));
   self.skipWaiting();
@@ -10,7 +10,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-store" })
       .then((r) => { const copia = r.clone(); caches.open(V).then((c) => c.put(e.request, copia)); return r; })
       .catch(() => caches.match(e.request))
   );
