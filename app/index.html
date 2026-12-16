@@ -77,7 +77,10 @@
         <button type="button" class="sec" id="editarIg" hidden>Encuadrar de nuevo</button>
         <button type="button" class="sec" id="quitarIg" hidden>Quitar</button>
       </div>
-      <p class="chica">Se guarda junto con la nota. La publicación en Instagram se activa en la próxima etapa.</p>
+      <label style="margin-top: 1rem">Texto para Instagram (opcional)
+        <textarea id="textoIg" rows="4" maxlength="2200" placeholder="Si lo dejás vacío se usa el título y el resumen"></textarea>
+      </label>
+      <p class="chica">Para publicarla en Instagram, marcá la casilla “Instagram” en “Publicar en”.</p>
     </section>
 
     <label>Sección
@@ -98,7 +101,7 @@
     <fieldset>
       <legend>Publicar en</legend>
       <label class="check"><input type="checkbox" checked disabled> Web</label>
-      <label class="check"><input type="checkbox" disabled> Instagram <small>(próximamente)</small></label>
+      <label class="check"><input type="checkbox" id="cInstagram"> Instagram</label>
       <label class="check"><input type="checkbox" disabled> X <small>(próximamente)</small></label>
     </fieldset>
 
@@ -110,6 +113,8 @@
     <summary>Conexión</summary>
     <label>Dirección del servicio <input id="url" inputmode="url" placeholder="https://...workers.dev" autocomplete="off"></label>
     <label>Clave de la app <input id="clave" type="password" autocomplete="off"></label>
+    <button type="button" class="sec" id="probarIg">Probar conexión con Instagram</button>
+    <p class="chica" id="resProbar" role="status" style="margin-bottom: 1rem"></p>
   </details>
 </main>
 

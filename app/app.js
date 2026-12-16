@@ -18,6 +18,15 @@ function idVideo(t) {
   return /^[\w-]{11}$/.test(t) ? t : null;
 }
 
+function enlace(href, texto) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = texto;
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
+
 function aBase64(blob) {
   return new Promise((ok, no) => {
     const r = new FileReader();
@@ -165,7 +174,7 @@ $("edListo").addEventListener("click", async () => {
 /* ---------- Las dos imágenes: web e Instagram ---------- */
 const slots = {
   web: { P: "Web", archivo: null, b64: "", url: "", tam: () => [1600, 900] },
-  ig: { P: "Ig", archivo: null, b64: "", url: "", tam: () => ($("formatoIg").value === "1:1" ? [1080, 1080] : [1080, 1350]) }
+  ig: { P: "Ig", archivo: null, b64: "", url: "", tam: () => [1080, 1440] }
 };
 
 function mostrar(clave) {
@@ -177,6 +186,7 @@ function mostrar(clave) {
   $("editar" + s.P).hidden = !hay;
   $("quitar" + s.P).hidden = !hay;
   $("usarWeb").hidden = !slots.web.archivo;
+  if (clave === "ig") $("cInstagram").checked = hay;
 }
 
 function vaciar(clave) {
@@ -219,11 +229,6 @@ async function encuadrar(clave, archivo) {
   $("quitar" + P).addEventListener("click", () => vaciar(clave));
 });
 $("usarWeb").addEventListener("click", () => slots.web.archivo && encuadrar("ig", slots.web.archivo));
-$("formatoIg").addEventListener("change", () => {
-  $("vistaIg").style.aspectRatio = $("formatoIg").value === "1:1" ? "1 / 1" : "4 / 5";
-  if (slots.ig.archivo) encuadrar("ig", slots.ig.archivo);
-  else vaciar("ig");
-});
 
 /* ---------- Conexión y envío ---------- */
 $("url").value = guardado("ev_url");
@@ -246,6 +251,8 @@ $("form").addEventListener("submit", async (ev) => {
   if (texto.length < 3) { mensaje("Falta el texto de la nota.", true); return; }
   const video = idVideo($("video").value);
   if (video === null) { mensaje("El link de YouTube no es válido.", true); return; }
+  const enInstagram = $("cInstagram").checked;
+  if (enInstagram && !slots.ig.b64) { mensaje("Para publicar en Instagram falta elegir la imagen de Instagram.", true); return; }
 
   $("enviar").disabled = true;
   mensaje("Publicando…");
@@ -257,6 +264,9 @@ $("form").addEventListener("submit", async (ev) => {
         titulo, texto, video,
         resumen: $("resumen").value.trim(),
         categoria: $("categoria").value,
+        destacada: $("destacada").checked,
+        instagram: enInstagram,
+        textoInstagram: $("textoIg").value.trim(),
         imagen: slots.web.b64,
         imagenInstagram: slots.ig.b64
       })
@@ -264,19 +274,46 @@ $("form").addEventListener("submit", async (ev) => {
     const datos = await r.json();
     if (!r.ok || !datos.ok) throw new Error(datos.error || "No se pudo publicar");
     const web = datos.canales.web;
-    const e = mensaje("¡Publicada! La web la muestra en uno o dos minutos. ");
-    const a = document.createElement("a");
-    a.href = web.url;
-    a.textContent = "Ver la nota";
-    e.append(a);
+    const ig = datos.canales.instagram;
+    const e = mensaje("");
+    e.append("Web: publicada (se ve en uno o dos minutos). ", enlace(web.url, "Ver la nota"));
+    if (ig) {
+      e.append(document.createElement("br"));
+      if (ig.ok) {
+        e.append("Instagram: publicada. ");
+        if (ig.permalink) e.append(enlace(ig.permalink, "Ver el post"));
+      } else {
+        const fallo = document.createElement("span");
+        fallo.className = "error";
+        fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
+        e.append(fallo);
+      }
+    }
     $("form").reset();
     vaciar("web");
     vaciar("ig");
-    $("vistaIg").style.aspectRatio = "4 / 5";
   } catch (err) {
     mensaje("Error: " + err.message, true);
   } finally {
     $("enviar").disabled = false;
+  }
+});
+
+$("probarIg").addEventListener("click", async () => {
+  const url = $("url").value.trim().replace(/\/$/, "");
+  const clave = $("clave").value;
+  const salida = $("resProbar");
+  if (!url || !clave) { salida.textContent = "Completá la dirección del servicio y la clave."; return; }
+  salida.textContent = "Probando…";
+  try {
+    const r = await fetch(url + "/instagram/probar", { method: "POST", headers: { Authorization: "Bearer " + clave } });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo probar");
+    if (d.coincide && d.usuario) salida.textContent = "Conectado a la cuenta @" + d.usuario + ".";
+    else if (d.cuentas.length) salida.textContent = "El token da acceso a: " + d.cuentas.map((u) => "@" + u).join(", ") + ". Si hay más de una, hay que cargar IG_USER_ID con la del medio.";
+    else salida.textContent = "El token no tiene ninguna cuenta de Instagram asignada.";
+  } catch (err) {
+    salida.textContent = "Error: " + err.message;
   }
 });
 
