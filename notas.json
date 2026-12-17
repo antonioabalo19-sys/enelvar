@@ -1,5 +1,18 @@
 [
   {
+    "id": 15,
+    "titulo": "Nacional trabaja en salidas",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/15.jpg",
+    "video": "",
+    "texto": [
+      "Nacional trabaja en salida de jugadores en este mercado de pases.",
+      "Aguatin Rogel, Ruben Botta y Bruno Zuculini son los jugadores con contrato que no entrarian en los planes de Daniel Carreño."
+    ]
+  },
+  {
     "id": 14,
     "titulo": "Reunión por la venta de Herrera",
     "fecha": "2026-12-17",
