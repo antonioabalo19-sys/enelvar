@@ -1,5 +1,18 @@
 [
   {
+    "id": 13,
+    "titulo": "NACIONAL EL REGRESO DE EBERE",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/13.jpg",
+    "video": "",
+    "texto": [
+      "El delantero nigeriano y el tricolor iniciaron conversaciones pensando en su retorno para el 2027.",
+      "Ebere busca tener mas minutos que los que obtuvo en Cruz Azul."
+    ]
+  },
+  {
     "id": 12,
     "titulo": "LIMPIEZA EN PEÑAROL",
     "fecha": "2026-12-17",
