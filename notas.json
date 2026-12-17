@@ -1,5 +1,19 @@
 [
   {
+    "id": 16,
+    "titulo": "Abaldo rumbo a Grecia",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/16.jpg",
+    "video": "",
+    "texto": [
+      "Matias Abaldo será nuevo jugador del Aris Salónica.",
+      "Independiente llegó a un acuerdo con el club griego por un préstamo de €200.000 con una obligación de compra de €2.3M por el 80% del pase.",
+      "Será su primera experiencia en el fútbol europeo."
+    ]
+  },
+  {
     "id": 15,
     "titulo": "Nacional trabaja en salidas",
     "fecha": "2026-12-17",
