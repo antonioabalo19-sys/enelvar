@@ -60,12 +60,12 @@ function filaLink(etiqueta, url) {
   return fila;
 }
 
-function textoParaX(titulo, resumen, link) {
-  const max = 280 - 24; // X cuenta cada link como 23 caracteres
+function textoParaX(titulo, resumen) {
+  const max = 280;
   let t = titulo.trim();
   if (resumen && (t + "\n\n" + resumen).length <= max) t += "\n\n" + resumen;
   if (t.length > max) t = t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
-  return t + "\n" + link;
+  return t;
 }
 
 function archivoDeBase64(b64) {
@@ -76,8 +76,8 @@ function archivoDeBase64(b64) {
 }
 
 // Botón para postear en Twitter/X con el texto y la foto de Instagram ya cargados.
-function botonTwitter(titulo, resumen, link, b64Foto) {
-  const texto = textoParaX(titulo, resumen, link);
+function botonTwitter(titulo, resumen, b64Foto) {
+  const texto = textoParaX(titulo, resumen);
   const foto = b64Foto ? archivoDeBase64(b64Foto) : null;
   const caja = document.createElement("div");
   caja.className = "accion-x";
@@ -389,7 +389,7 @@ $("form").addEventListener("submit", async (ev) => {
       fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
       e.append(fallo);
     }
-    if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), web.url, slots.ig.b64));
+    if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), slots.ig.b64));
     e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
     vaciar("web");
