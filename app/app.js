@@ -60,6 +60,76 @@ function filaLink(etiqueta, url) {
   return fila;
 }
 
+function textoParaX(titulo, resumen, link) {
+  const max = 280 - 24; // X cuenta cada link como 23 caracteres
+  let t = titulo.trim();
+  if (resumen && (t + "\n\n" + resumen).length <= max) t += "\n\n" + resumen;
+  if (t.length > max) t = t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+  return t + "\n" + link;
+}
+
+function archivoDeBase64(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], "en-el-var.jpg", { type: "image/jpeg" });
+}
+
+// Botón para postear en Twitter/X con el texto y la foto de Instagram ya cargados.
+function botonTwitter(titulo, resumen, link, b64Foto) {
+  const texto = textoParaX(titulo, resumen, link);
+  const foto = b64Foto ? archivoDeBase64(b64Foto) : null;
+  const caja = document.createElement("div");
+  caja.className = "accion-x";
+
+  const principal = document.createElement("button");
+  principal.type = "button";
+  principal.textContent = "Postear en Twitter";
+  const aviso = document.createElement("p");
+  aviso.className = "chica";
+  aviso.textContent = foto
+    ? "Se abre el menú de compartir: elegí X (Twitter) y vas a ver el texto y la foto de Instagram listos para publicar."
+    : "Se abre X con el texto ya escrito.";
+
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+
+  function abrirConSoloTexto() {
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  }
+
+  principal.addEventListener("click", async () => {
+    if (foto && navigator.canShare && navigator.canShare({ files: [foto] })) {
+      try {
+        await navigator.share({ files: [foto], text: texto });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // cerraste el menú de compartir
+      }
+    }
+    abrirConSoloTexto();
+    aviso.textContent = foto
+      ? "Se abrió X con el texto. Este navegador no permite adjuntar la foto sola: descargala y agregala en X."
+      : "Se abrió X con el texto.";
+  });
+  caja.append(principal, aviso);
+
+  if (foto) {
+    const bajar = document.createElement("a");
+    bajar.href = URL.createObjectURL(foto);
+    bajar.download = "en-el-var.jpg";
+    bajar.textContent = "Descargar la foto";
+    const soloTexto = document.createElement("button");
+    soloTexto.type = "button";
+    soloTexto.className = "sec";
+    soloTexto.textContent = "Solo texto";
+    soloTexto.addEventListener("click", abrirConSoloTexto);
+    acciones.append(soloTexto, bajar);
+    caja.append(acciones);
+  }
+  return caja;
+}
+
 function aBase64(blob) {
   return new Promise((ok, no) => {
     const r = new FileReader();
@@ -319,6 +389,7 @@ $("form").addEventListener("submit", async (ev) => {
       fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
       e.append(fallo);
     }
+    if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), web.url, slots.ig.b64));
     e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
     vaciar("web");
