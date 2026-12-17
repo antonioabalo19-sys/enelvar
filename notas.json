@@ -1,5 +1,19 @@
 [
   {
+    "id": 14,
+    "titulo": "Reunión por la venta de Herrera",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/14.jpg",
+    "video": "",
+    "texto": [
+      "Edgardo Lasalvia se reunirá con el Almeria por la transferencia de Nahuel Herrera.",
+      "Se negocia la venta del 70% de la ficha por 3.5 millones de dolares.",
+      "Se quedaría en Peñarol hasta junio de 2027."
+    ]
+  },
+  {
     "id": 13,
     "titulo": "NACIONAL EL REGRESO DE EBERE",
     "fecha": "2026-12-17",
