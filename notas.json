@@ -1,5 +1,18 @@
 [
   {
+    "id": 17,
+    "titulo": "Definidos los cruces por Sudamericana",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/17.jpg",
+    "video": "",
+    "texto": [
+      "Deportivo Maldonado vs Montevideo Wanderers y Racing vs Albion seran los duelos entre clubes uruguayos por Copa Sudamericana.",
+      "El conjunto fernandino y la \"Escuelita\" definiran sus series como locales."
+    ]
+  },
+  {
     "id": 16,
     "titulo": "Abaldo rumbo a Grecia",
     "fecha": "2026-12-17",
