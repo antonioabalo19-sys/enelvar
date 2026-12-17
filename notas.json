@@ -1,5 +1,20 @@
 [
   {
+    "id": 12,
+    "titulo": "LIMPIEZA EN PEÑAROL",
+    "fecha": "2026-12-17",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/12.jpg",
+    "video": "",
+    "texto": [
+      "Peñarol buscará la salida de varios jugadores en este mercado de pases.",
+      "Franco Romero, Facundo Batista y Jonathan Rodríguez son algunos de los jugadores con contrato que seguramente salgan.",
+      "Además no se renovarán los contratos de Lucas Hernández, Diego Laxalt, Mauricio Lemos y el préstamo de Luis Angulo.",
+      "Se evaluarán las situaciones de Javier Cabrera y Jesus Trindade."
+    ]
+  },
+  {
     "id": 11,
     "titulo": "Aasa",
     "fecha": "2026-12-16",
