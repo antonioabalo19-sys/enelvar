@@ -1,4 +1,7 @@
 const CATEGORIAS = ["Entrevistas", "Fútbol", "Básquetbol", "Otros deportes"];
+// Cuántas notas se muestran. Las más viejas quedan guardadas en notas.json (no se borran).
+const LIMITE_INICIO = 8;   // portada: 1 principal + 7 más
+const LIMITE_SECCION = 8;  // Fútbol, Básquetbol y Otros deportes. Entrevistas muestra todas.
 const params = new URLSearchParams(location.search);
 const pagina = document.body.dataset.pagina;
 
@@ -85,6 +88,7 @@ async function inicio() {
   try {
     let notas = await cargar();
     if (cat) notas = notas.filter((n) => n.categoria === cat);
+    if (cat && cat !== "Entrevistas") notas = notas.slice(0, LIMITE_SECCION);
     main.replaceChildren();
     if (cat) main.append(el("h1", "titulo-seccion", cat));
     if (!notas.length) {
@@ -95,9 +99,9 @@ async function inicio() {
     if (cat) {
       [primera, ...resto] = notas;
     } else {
-      // Portada: la nota marcada como importante más reciente (o la última nota) + 6 más.
+      // Portada: la nota marcada como importante más reciente (o la última nota) + el resto hasta el límite.
       primera = notas.find((n) => n.destacada) || notas[0];
-      resto = notas.filter((n) => n !== primera).slice(0, 6);
+      resto = notas.filter((n) => n !== primera).slice(0, LIMITE_INICIO - 1);
     }
     main.append(tarjeta(primera, true));
     if (resto.length) {
