@@ -115,6 +115,30 @@ async function inicio() {
   }
 }
 
+// Negrita y cursiva en el texto de las notas: **negrita**, *cursiva*, ***ambas***.
+// Las marcas tienen que ir pegadas al texto: un asterisco suelto (2*3) se deja como está.
+const CONT = "[^*\\s](?:[^*]*[^*\\s])?";
+const FORMATO = new RegExp("(\\*\\*\\*" + CONT + "\\*\\*\\*|\\*\\*" + CONT + "\\*\\*|\\*" + CONT + "\\*)");
+const F3 = new RegExp("^\\*\\*\\*(" + CONT + ")\\*\\*\\*$");
+const F2 = new RegExp("^\\*\\*(" + CONT + ")\\*\\*$");
+const F1 = new RegExp("^\\*(" + CONT + ")\\*$");
+
+function conFormato(contenedor, texto) {
+  texto.split(FORMATO).filter(Boolean).forEach((trozo) => {
+    let m;
+    let negrita = false;
+    let cursiva = false;
+    let t = trozo;
+    if ((m = F3.exec(trozo))) { t = m[1]; negrita = true; cursiva = true; }
+    else if ((m = F2.exec(trozo))) { t = m[1]; negrita = true; }
+    else if ((m = F1.exec(trozo))) { t = m[1]; cursiva = true; }
+    let nodo = document.createTextNode(t);
+    if (cursiva) { const e = document.createElement("em"); e.append(nodo); nodo = e; }
+    if (negrita) { const e = document.createElement("strong"); e.append(nodo); nodo = e; }
+    contenedor.append(nodo);
+  });
+}
+
 async function nota() {
   const main = document.getElementById("contenido");
   try {
@@ -141,7 +165,11 @@ async function nota() {
       art.append(imagen(n));
     }
 
-    (n.texto || []).forEach((p) => art.append(el("p", null, p)));
+    (n.texto || []).forEach((p) => {
+      const parrafo = el("p");
+      conFormato(parrafo, p);
+      art.append(parrafo);
+    });
     const volver = el("a", "volver", "Volver a la portada");
     volver.href = "index.html";
     art.append(volver);
