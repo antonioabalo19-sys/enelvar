@@ -18,6 +18,213 @@ function idVideo(t) {
   return /^[\w-]{11}$/.test(t) ? t : null;
 }
 
+function enlace(href, texto) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = texto;
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
+
+function filaLink(etiqueta, url) {
+  const fila = document.createElement("div");
+  fila.className = "fila-link";
+  const titulo = document.createElement("strong");
+  titulo.textContent = etiqueta;
+  const campo = document.createElement("input");
+  campo.type = "text";
+  campo.readOnly = true;
+  campo.setAttribute("value", url); // el formulario se reinicia después de publicar: así el link no se borra
+  campo.value = url;
+  campo.setAttribute("aria-label", "Link de " + etiqueta);
+  campo.addEventListener("focus", () => campo.select());
+  const copiar = document.createElement("button");
+  copiar.type = "button";
+  copiar.className = "sec";
+  copiar.textContent = "Copiar link";
+  copiar.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (err) {
+      campo.focus();
+      campo.select();
+      try { ok = document.execCommand("copy"); } catch (err2) { ok = false; }
+    }
+    copiar.textContent = ok ? "¡Copiado!" : "Mantené apretado el link para copiarlo";
+    setTimeout(() => { copiar.textContent = "Copiar link"; }, 2500);
+  });
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+  acciones.append(copiar, enlace(url, "Abrir"));
+  fila.append(titulo, campo, acciones);
+  return fila;
+}
+
+function textoParaX(titulo, resumen) {
+  const max = 280;
+  let t = titulo.trim();
+  if (resumen && (t + "\n\n" + resumen).length <= max) t += "\n\n" + resumen;
+  if (t.length > max) t = t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+  return t;
+}
+
+function archivoDeBase64(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], "en-el-var.jpg", { type: "image/jpeg" });
+}
+
+// Botón para postear en Twitter/X con el texto y la foto de Instagram ya cargados.
+function botonTwitter(titulo, resumen, b64Foto) {
+  const texto = textoParaX(titulo, resumen);
+  const foto = b64Foto ? archivoDeBase64(b64Foto) : null;
+  const caja = document.createElement("div");
+  caja.className = "accion-x";
+
+  const principal = document.createElement("button");
+  principal.type = "button";
+  principal.textContent = "Postear en Twitter";
+  const aviso = document.createElement("p");
+  aviso.className = "chica";
+  aviso.textContent = foto
+    ? "Se abre el menú de compartir: elegí X (Twitter) y vas a ver el texto y la foto de Instagram listos para publicar."
+    : "Se abre X con el texto ya escrito.";
+
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+
+  function abrirConSoloTexto() {
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  }
+
+  principal.addEventListener("click", async () => {
+    if (foto && navigator.canShare && navigator.canShare({ files: [foto] })) {
+      try {
+        await navigator.share({ files: [foto], text: texto });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // cerraste el menú de compartir
+      }
+    }
+    abrirConSoloTexto();
+    aviso.textContent = foto
+      ? "Se abrió X con el texto. Este navegador no permite adjuntar la foto sola: descargala y agregala en X."
+      : "Se abrió X con el texto.";
+  });
+  caja.append(principal, aviso);
+
+  if (foto) {
+    const bajar = document.createElement("a");
+    bajar.href = URL.createObjectURL(foto);
+    bajar.download = "en-el-var.jpg";
+    bajar.textContent = "Descargar la foto";
+    const soloTexto = document.createElement("button");
+    soloTexto.type = "button";
+    soloTexto.className = "sec";
+    soloTexto.textContent = "Solo texto";
+    soloTexto.addEventListener("click", abrirConSoloTexto);
+    acciones.append(soloTexto, bajar);
+    caja.append(acciones);
+  }
+  return caja;
+}
+
+/* ---------- Negrita y cursiva ----------
+   Se escribe con marcas: **negrita**, *cursiva*, ***ambas***.
+   En la web se muestran como formato real. Instagram no admite formato en el texto,
+   así que se convierten a letras especiales de Unicode que se ven en negrita o cursiva. */
+// Las marcas tienen que ir pegadas al texto: un asterisco suelto (2*3) se deja como está.
+const CONT = "[^*\\s](?:[^*]*[^*\\s])?";
+const FORMATO = new RegExp("(\\*\\*\\*" + CONT + "\\*\\*\\*|\\*\\*" + CONT + "\\*\\*|\\*" + CONT + "\\*)");
+const F3 = new RegExp("^\\*\\*\\*(" + CONT + ")\\*\\*\\*$");
+const F2 = new RegExp("^\\*\\*(" + CONT + ")\\*\\*$");
+const F1 = new RegExp("^\\*(" + CONT + ")\\*$");
+const ESTILOS = { b: [0x1d5d4, 0x1d5ee, 0x1d7ec], i: [0x1d608, 0x1d622, null], bi: [0x1d63c, 0x1d656, 0x1d7ec] };
+
+function partesFormato(texto) {
+  return texto.split(FORMATO).filter(Boolean).map((trozo) => {
+    let m;
+    if ((m = F3.exec(trozo))) return { t: m[1], b: true, i: true };
+    if ((m = F2.exec(trozo))) return { t: m[1], b: true, i: false };
+    if ((m = F1.exec(trozo))) return { t: m[1], b: false, i: true };
+    return { t: trozo, b: false, i: false };
+  });
+}
+
+function estilizar(texto, negrita, cursiva) {
+  const [A, a, d] = ESTILOS[negrita && cursiva ? "bi" : negrita ? "b" : "i"];
+  let salida = "";
+  for (const c of texto.normalize("NFD")) {
+    if (c >= "A" && c <= "Z") salida += String.fromCodePoint(A + c.charCodeAt(0) - 65);
+    else if (c >= "a" && c <= "z") salida += String.fromCodePoint(a + c.charCodeAt(0) - 97);
+    else if (d && c >= "0" && c <= "9") salida += String.fromCodePoint(d + c.charCodeAt(0) - 48);
+    else salida += c;
+  }
+  return salida;
+}
+
+function aUnicode(texto) {
+  return partesFormato(texto).map((p) => (p.b || p.i ? estilizar(p.t, p.b, p.i) : p.t)).join("");
+}
+
+function pintarFormato(contenedor, texto) {
+  contenedor.replaceChildren();
+  partesFormato(texto).forEach((p) => {
+    let nodo = document.createTextNode(p.t);
+    if (p.i) { const e = document.createElement("em"); e.append(nodo); nodo = e; }
+    if (p.b) { const e = document.createElement("strong"); e.append(nodo); nodo = e; }
+    contenedor.append(nodo);
+  });
+}
+
+// n = 2 (negrita) o 1 (cursiva): pone o saca las marcas alrededor de lo seleccionado.
+function alternar(idArea, n) {
+  const t = $(idArea);
+  if (t.selectionStart === t.selectionEnd) t.setRangeText("texto", t.selectionStart, t.selectionEnd, "select");
+  const a = t.selectionStart;
+  const b = t.selectionEnd;
+  const v = t.value;
+  let izq = 0;
+  while (v[a - 1 - izq] === "*") izq++;
+  let der = 0;
+  while (v[b + der] === "*") der++;
+  const m = Math.min(izq, der);
+  const quitar = n === 2 ? m >= 2 : m % 2 === 1;
+  const marca = "*".repeat(n);
+  if (quitar) {
+    t.value = v.slice(0, a - n) + v.slice(a, b) + v.slice(b + n);
+    t.setSelectionRange(a - n, b - n);
+  } else {
+    t.value = v.slice(0, a) + marca + v.slice(a, b) + marca + v.slice(b);
+    t.setSelectionRange(a + n, b + n);
+  }
+  t.focus();
+  t.dispatchEvent(new Event("input"));
+}
+
+function actualizarPrevias() {
+  const web = $("texto").value;
+  $("previaTexto").hidden = !web.includes("*");
+  if (!$("previaTexto").hidden) {
+    const caja = $("previaTexto").querySelector(".contenido");
+    caja.replaceChildren();
+    web.split(/\n\s*\n/).filter((p) => p.trim()).forEach((p) => {
+      const parrafo = document.createElement("p");
+      parrafo.style.margin = "0 0 0.5rem";
+      pintarFormato(parrafo, p.trim());
+      caja.append(parrafo);
+    });
+  }
+  const ig = $("textoIg").value;
+  $("previaIg").hidden = !ig.includes("*");
+  if (!$("previaIg").hidden) $("previaIg").querySelector(".contenido").textContent = aUnicode(ig);
+}
+
+document.querySelectorAll(".fmt").forEach((b) => b.addEventListener("click", () => alternar(b.dataset.area, Number(b.dataset.n))));
+$("texto").addEventListener("input", actualizarPrevias);
+$("textoIg").addEventListener("input", actualizarPrevias);
+
 function aBase64(blob) {
   return new Promise((ok, no) => {
     const r = new FileReader();
@@ -177,6 +384,7 @@ function mostrar(clave) {
   $("editar" + s.P).hidden = !hay;
   $("quitar" + s.P).hidden = !hay;
   $("usarWeb").hidden = !slots.web.archivo;
+  if (clave === "ig") $("cInstagram").checked = hay;
 }
 
 function vaciar(clave) {
@@ -241,6 +449,10 @@ $("form").addEventListener("submit", async (ev) => {
   if (texto.length < 3) { mensaje("Falta el texto de la nota.", true); return; }
   const video = idVideo($("video").value);
   if (video === null) { mensaje("El link de YouTube no es válido.", true); return; }
+  const enInstagram = $("cInstagram").checked;
+  const textoInstagramFinal = aUnicode($("textoIg").value.trim());
+  if (textoInstagramFinal.length > 2200) { mensaje("El texto de Instagram, con el formato aplicado, supera el límite. Acortalo o usá menos negrita y cursiva.", true); return; }
+  if (enInstagram && !slots.ig.b64) { mensaje("Para publicar en Instagram falta elegir la imagen de Instagram.", true); return; }
 
   $("enviar").disabled = true;
   mensaje("Publicando…");
@@ -253,6 +465,8 @@ $("form").addEventListener("submit", async (ev) => {
         resumen: $("resumen").value.trim(),
         categoria: $("categoria").value,
         destacada: $("destacada").checked,
+        instagram: enInstagram,
+        textoInstagram: textoInstagramFinal,
         imagen: slots.web.b64,
         imagenInstagram: slots.ig.b64
       })
@@ -260,12 +474,22 @@ $("form").addEventListener("submit", async (ev) => {
     const datos = await r.json();
     if (!r.ok || !datos.ok) throw new Error(datos.error || "No se pudo publicar");
     const web = datos.canales.web;
-    const e = mensaje("¡Publicada! La web la muestra en uno o dos minutos. ");
-    const a = document.createElement("a");
-    a.href = web.url;
-    a.textContent = "Ver la nota";
-    e.append(a);
+    const ig = datos.canales.instagram;
+    const e = mensaje("¡Publicada! Estos son los links para copiar:");
+    e.append(filaLink("Web (se ve en uno o dos minutos)", web.url));
+    if (ig && ig.ok) {
+      if (ig.permalink) e.append(filaLink("Instagram", ig.permalink));
+      else e.append(document.createTextNode("Instagram: publicada (Instagram no devolvió el link; buscala en el perfil)."));
+    } else if (ig) {
+      const fallo = document.createElement("p");
+      fallo.className = "error";
+      fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
+      e.append(fallo);
+    }
+    if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), slots.ig.b64));
+    e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
+    actualizarPrevias();
     vaciar("web");
     vaciar("ig");
   } catch (err) {
@@ -273,6 +497,26 @@ $("form").addEventListener("submit", async (ev) => {
   } finally {
     $("enviar").disabled = false;
   }
+});
+
+$("probarIg").addEventListener("click", async () => {
+  const url = $("url").value.trim().replace(/\/$/, "");
+  const clave = $("clave").value;
+  const salida = $("resProbar");
+  if (!url || !clave) { salida.textContent = "Completá la dirección del servicio y la clave."; return; }
+  salida.textContent = "Probando…";
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
+  try {
+    const r = await fetch(url + "/instagram/probar", { method: "POST", headers: { Authorization: "Bearer " + clave } });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo probar");
+    if (d.coincide && d.usuario) salida.textContent = "Conectado a la cuenta @" + d.usuario + ".";
+    else if (d.cuentas.length) salida.textContent = "El token da acceso a: " + d.cuentas.map((u) => "@" + u).join(", ") + ". Si hay más de una, hay que cargar IG_USER_ID con la del medio.";
+    else salida.textContent = "El token no tiene ninguna cuenta de Instagram asignada.";
+  } catch (err) {
+    salida.textContent = "Error: " + err.message;
+  }
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

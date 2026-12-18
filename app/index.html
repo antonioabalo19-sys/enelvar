@@ -26,6 +26,12 @@
   button { width: 100%; padding: 1rem; font: inherit; font-weight: 700; color: #062417; background: var(--claro); border: 0; border-radius: 6px; }
   button:disabled { opacity: 0.6; }
   button.sec { width: auto; padding: 0.6rem 1rem; color: #fff; background: transparent; border: 1px solid var(--borde); font-weight: 400; }
+  .campo { margin-bottom: 1rem; }
+  .campo > label { margin-bottom: 0.4rem; }
+  .barra-fmt { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .fmt { min-width: 6rem; }
+  .previa { margin-top: 0.5rem; padding: 0.6rem 0.8rem; border: 1px dashed var(--borde); border-radius: 6px; }
+  .previa .contenido { margin-top: 0.3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   .slot { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--borde); border-radius: 6px; }
   .vista { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; overflow: hidden; color: var(--suave); font-weight: 400; text-align: center; background: var(--campo); border: 2px dashed var(--borde); }
   .vista.ig { max-width: 15rem; margin: 0 auto; }
@@ -82,9 +88,15 @@
         <button type="button" class="sec" id="editarIg" hidden>Encuadrar de nuevo</button>
         <button type="button" class="sec" id="quitarIg" hidden>Quitar</button>
       </div>
-      <label style="margin-top: 1rem">Texto para Instagram (opcional)
+      <div class="campo" style="margin-top: 1rem">
+        <label for="textoIg">Texto para Instagram (opcional)</label>
+        <div class="barra-fmt" role="group" aria-label="Formato del texto de Instagram">
+          <button type="button" class="sec fmt" data-area="textoIg" data-n="2"><b>Negrita</b></button>
+          <button type="button" class="sec fmt" data-area="textoIg" data-n="1"><i>Cursiva</i></button>
+        </div>
         <textarea id="textoIg" rows="4" maxlength="2200" placeholder="Si lo dejás vacío se usa el título y el resumen"></textarea>
-      </label>
+        <div class="previa" id="previaIg" hidden><span class="chica">Así se ve en Instagram</span><div class="contenido"></div></div>
+      </div>
       <p class="chica">Para publicarla en Instagram, marcá la casilla “Instagram” en “Publicar en”.</p>
     </section>
 
@@ -98,7 +110,15 @@
     </label>
     <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
     <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
-    <label>Texto (dejá una línea en blanco entre párrafos) <textarea id="texto" rows="9"></textarea></label>
+    <div class="campo">
+      <label for="texto">Texto (dejá una línea en blanco entre párrafos)</label>
+      <div class="barra-fmt" role="group" aria-label="Formato del texto de la web">
+        <button type="button" class="sec fmt" data-area="texto" data-n="2"><b>Negrita</b></button>
+        <button type="button" class="sec fmt" data-area="texto" data-n="1"><i>Cursiva</i></button>
+      </div>
+      <textarea id="texto" rows="9"></textarea>
+      <div class="previa" id="previaTexto" hidden><span class="chica">Así se ve en la web</span><div class="contenido"></div></div>
+    </div>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
 
     <label class="check destacada"><input type="checkbox" id="destacada"> Nota importante: va al encabezado de la portada</label>
@@ -120,7 +140,7 @@
     <button type="button" class="sec" id="probarIg">Probar conexión con Instagram</button>
     <p class="chica" id="resProbar" role="status" style="margin-bottom: 1rem"></p>
   </details>
-  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 8 · con Instagram</p>
+  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 9 · con Instagram</p>
 </main>
 
 <div id="editor" role="dialog" aria-modal="true" aria-label="Encuadrar imagen" hidden>
