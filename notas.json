@@ -1,5 +1,18 @@
 [
   {
+    "id": 25,
+    "titulo": "Cruza el charco",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "Mercado de pases",
+    "imagen": "imagenes/notas/25.jpg",
+    "video": "",
+    "texto": [
+      "Federico Barrandeguy tiene un acuerdo para ser nuevo jugador libre.",
+      "El lateral derecho deja Juventud en condición de libre y firmará contrato con el conjunto argentino por el 2027."
+    ]
+  },
+  {
     "id": 24,
     "titulo": "Bayern volvió a la victoria",
     "fecha": "2026-12-18",
