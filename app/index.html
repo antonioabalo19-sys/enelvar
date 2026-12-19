@@ -26,6 +26,10 @@
   button { width: 100%; padding: 1rem; font: inherit; font-weight: 700; color: #062417; background: var(--claro); border: 0; border-radius: 6px; }
   button:disabled { opacity: 0.6; }
   button.sec { width: auto; padding: 0.6rem 1rem; color: #fff; background: transparent; border: 1px solid var(--borde); font-weight: 400; }
+  .editor { min-height: 5rem; padding: 0.8rem; font: inherit; color: #fff; background: var(--campo); border: 1px solid var(--borde); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .editor.grande { min-height: 10rem; }
+  .editor:empty::before { content: attr(data-ph); color: rgba(207, 230, 216, 0.6); }
+  .fmt[aria-pressed="true"] { color: #062417; background: var(--claro); border-color: var(--claro); }
   .campo { margin-bottom: 1rem; }
   .campo > label { margin-bottom: 0.4rem; }
   .barra-fmt { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; }
@@ -89,12 +93,12 @@
         <button type="button" class="sec" id="quitarIg" hidden>Quitar</button>
       </div>
       <div class="campo" style="margin-top: 1rem">
-        <label for="textoIg">Texto para Instagram (opcional)</label>
+        <label id="lblTextoIg" for="textoIg">Texto para Instagram (opcional)</label>
         <div class="barra-fmt" role="group" aria-label="Formato del texto de Instagram">
-          <button type="button" class="sec fmt" data-area="textoIg" data-n="2"><b>Negrita</b></button>
-          <button type="button" class="sec fmt" data-area="textoIg" data-n="1"><i>Cursiva</i></button>
+          <button type="button" class="sec fmt" data-cmd="bold" data-area="textoIg" aria-pressed="false"><b>Negrita</b></button>
+          <button type="button" class="sec fmt" data-cmd="italic" data-area="textoIg" aria-pressed="false"><i>Cursiva</i></button>
         </div>
-        <textarea id="textoIg" rows="4" maxlength="2200" placeholder="Si lo dejás vacío se usa el título y el resumen"></textarea>
+        <div id="textoIg" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lblTextoIg" data-ph="Si lo dejás vacío se usa el título y el resumen."></div>
         <div class="previa" id="previaIg" hidden><span class="chica">Así se ve en Instagram</span><div class="contenido"></div></div>
       </div>
       <p class="chica">Para publicarla en Instagram, marcá la casilla “Instagram” en “Publicar en”.</p>
@@ -104,19 +108,18 @@
       <select id="categoria">
         <option>Entrevistas</option>
         <option>Fútbol</option>
-        <option>Básquetbol</option>
         <option>Otros deportes</option>
       </select>
     </label>
     <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
     <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
     <div class="campo">
-      <label for="texto">Texto (dejá una línea en blanco entre párrafos)</label>
+      <label id="lblTexto" for="texto">Texto (dejá una línea en blanco entre párrafos)</label>
       <div class="barra-fmt" role="group" aria-label="Formato del texto de la web">
-        <button type="button" class="sec fmt" data-area="texto" data-n="2"><b>Negrita</b></button>
-        <button type="button" class="sec fmt" data-area="texto" data-n="1"><i>Cursiva</i></button>
+        <button type="button" class="sec fmt" data-cmd="bold" data-area="texto" aria-pressed="false"><b>Negrita</b></button>
+        <button type="button" class="sec fmt" data-cmd="italic" data-area="texto" aria-pressed="false"><i>Cursiva</i></button>
       </div>
-      <textarea id="texto" rows="9"></textarea>
+      <div id="texto" class="editor grande" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lblTexto" data-ph="Escribí la nota. Marcá un pedazo de texto y tocá Negrita o Cursiva."></div>
       <div class="previa" id="previaTexto" hidden><span class="chica">Así se ve en la web</span><div class="contenido"></div></div>
     </div>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
@@ -127,6 +130,7 @@
       <legend>Publicar en</legend>
       <label class="check"><input type="checkbox" checked disabled> Web</label>
       <label class="check"><input type="checkbox" id="cInstagram"> Instagram</label>
+      <label class="check"><input type="checkbox" id="cFacebook" checked> Facebook</label>
     </fieldset>
 
     <button id="enviar" type="submit">Publicar</button>
@@ -139,8 +143,10 @@
     <label>Clave de la app <input id="clave" type="password" autocomplete="off"></label>
     <button type="button" class="sec" id="probarIg">Probar conexión con Instagram</button>
     <p class="chica" id="resProbar" role="status" style="margin-bottom: 1rem"></p>
+    <button type="button" class="sec" id="probarFb">Probar conexión con Facebook</button>
+    <p class="chica" id="resProbarFb" role="status" style="margin-bottom: 1rem"></p>
   </details>
-  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 9 · con Instagram</p>
+  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 10 · con Instagram y Facebook</p>
 </main>
 
 <div id="editor" role="dialog" aria-modal="true" aria-label="Encuadrar imagen" hidden>
