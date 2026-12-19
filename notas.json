@@ -1,5 +1,18 @@
 [
   {
+    "id": 21,
+    "titulo": "Cerro tiene nuevo técnico",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/21.jpg",
+    "video": "",
+    "texto": [
+      "Pablo de Ambrosio fue oficializado como nuevo entrenador de Cerro.",
+      "El ex director técnico de Central Español firmó contrato por el 2027 con el conjunto \"Villero\"."
+    ]
+  },
+  {
     "id": 20,
     "titulo": "¿Abel vuelve a Brasil?",
     "fecha": "2026-12-18",
