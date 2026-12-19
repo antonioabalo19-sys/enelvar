@@ -1,5 +1,20 @@
 [
   {
+    "id": 23,
+    "titulo": "Viernes de goleadas",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/23.jpg",
+    "video": "",
+    "texto": [
+      "Se abrió el telón de la fecha 16 de la Serie A con dos goleadas.",
+      "La Lazio goleó 6-2 al Frosinone respaldando su tremendo momento, es lider invicto con cuarenta y dos puntos, sacandole cinco de ventaja al segundo que es Inter.",
+      "Justamente el neorazzuro fue el otro ganador de la jornada al golear 5-1 al Lecce. Francesco Esposito, Nicoló Barella con un doblete, Marcus Thuram y Ange-Yoan Bonny fueron los autores de la goleada. Willem Geubbels descontó para los localea.",
+      "POSICIONES SERIE A 1- Lazio 42 puntos +25 2- Inter 37 puntos +23 3- Milan 34 puntos +16 4- Roma 33 puntos +27 5- Como 32 puntos +12"
+    ]
+  },
+  {
     "id": 22,
     "titulo": "Francisco Calvo fue presentado en Junior",
     "fecha": "2026-12-18",
