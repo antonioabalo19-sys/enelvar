@@ -1,5 +1,22 @@
 [
   {
+    "id": 29,
+    "titulo": "Diego Laxalt tampoco sigue en Peñatol",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/29.jpg",
+    "video": "",
+    "texto": [
+      "**Peñarol también hizo oficial la salida de Diego Laxalt del club aurinegro.**",
+      "**El lateral izquierdo disputó 20 partidos con el carbonero, registrando un gol y cuatro asistencias, además de haber salido campeón del Campeonato Uruguayo, Torneo Intermedio y Supercopa Uruguaya.**",
+      "**Así lo despidió Peñarol en sus redes sociales:**",
+      "*\"El Club Atlético Peñarol agradece a Diego Laxalt el profesionalismo demostrado en este tiempo juntos.*",
+      "*Ha sido ejemplo de trabajo y dedicación.*",
+      "*¡Muchas gracias, Diego, y exitos en tus nuevos desafios!*"
+    ]
+  },
+  {
     "id": 28,
     "titulo": "Noche movida en la NBA",
     "fecha": "2026-12-19",
