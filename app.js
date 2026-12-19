@@ -1,7 +1,7 @@
-const CATEGORIAS = ["Entrevistas", "Fútbol", "Básquetbol", "Otros deportes"];
+const CATEGORIAS = ["Entrevistas", "Fútbol", "Otros deportes"];
 // Cuántas notas se muestran. Las más viejas quedan guardadas en notas.json (no se borran).
 const LIMITE_INICIO = 8;   // portada: 1 principal + 7 más
-const LIMITE_SECCION = 8;  // Fútbol, Básquetbol y Otros deportes. Entrevistas muestra todas.
+const LIMITE_SECCION = 8;  // Fútbol y Otros deportes. Entrevistas muestra todas.
 const params = new URLSearchParams(location.search);
 const pagina = document.body.dataset.pagina;
 
@@ -65,7 +65,9 @@ async function cargar() {
   const r = await fetch("notas.json");
   if (!r.ok) throw new Error("No se pudo leer notas.json");
   const notas = await r.json();
-  return notas.sort((a, b) => b.fecha.localeCompare(a.fecha));
+  // Básquetbol ya no es una sección: las notas viejas pasan a "Otros deportes".
+  const unificadas = notas.map((n) => (n.categoria === "Básquetbol" ? { ...n, categoria: "Otros deportes" } : n));
+  return unificadas.sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
 function tarjeta(n, grande) {
