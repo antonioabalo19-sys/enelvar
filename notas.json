@@ -1,5 +1,21 @@
 [
   {
+    "id": 26,
+    "titulo": "Mauricio Lemos no continuará en Peñarol",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/26.jpg",
+    "video": "",
+    "texto": [
+      "**El Aurinegro anunció por sus redes sociales que el defensor Mauricio Lemos no continuará en el carbonero en el 2027.**",
+      "Con este comunicado despidió al ex Defensor Sporting",
+      "*\"El Club Atlético Peñarol agradece a Mauricio Lemos por estos meses de trabajo juntos, demostrando cada día su profundo sentimiento por estos colores.*",
+      "*Su profesionalismo y su calidad humana contribuyeron indudablemente en el logro del objetivo grupal.*",
+      "*¡Gracias, Mauri, y éxito en tus próximos desafíos!\"*"
+    ]
+  },
+  {
     "id": 25,
     "titulo": "Cruza el charco",
     "fecha": "2026-12-18",
