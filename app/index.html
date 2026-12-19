@@ -92,15 +92,6 @@
         <button type="button" class="sec" id="editarIg" hidden>Encuadrar de nuevo</button>
         <button type="button" class="sec" id="quitarIg" hidden>Quitar</button>
       </div>
-      <div class="campo" style="margin-top: 1rem">
-        <label id="lblTextoIg" for="textoIg">Texto para Instagram (opcional)</label>
-        <div class="barra-fmt" role="group" aria-label="Formato del texto de Instagram">
-          <button type="button" class="sec fmt" data-cmd="bold" data-area="textoIg" aria-pressed="false"><b>Negrita</b></button>
-          <button type="button" class="sec fmt" data-cmd="italic" data-area="textoIg" aria-pressed="false"><i>Cursiva</i></button>
-        </div>
-        <div id="textoIg" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lblTextoIg" data-ph="Si lo dejás vacío se usa el título y el resumen."></div>
-        <div class="previa" id="previaIg" hidden><span class="chica">Así se ve en Instagram</span><div class="contenido"></div></div>
-      </div>
       <p class="chica">Para publicarla en Instagram, marcá la casilla “Instagram” en “Publicar en”.</p>
     </section>
 
@@ -111,16 +102,16 @@
         <option>Otros deportes</option>
       </select>
     </label>
-    <label>Título <input id="titulo" maxlength="150" autocomplete="off"></label>
-    <label>Resumen (aparece en la portada) <input id="resumen" maxlength="300" autocomplete="off"></label>
+    <label>Título (solo se muestra en la web) <input id="titulo" maxlength="150" autocomplete="off"></label>
     <div class="campo">
-      <label id="lblTexto" for="texto">Texto (dejá una línea en blanco entre párrafos)</label>
+      <label id="lblTexto" for="texto">Texto (va a la web, Instagram y Facebook, y queda listo para X). Dejá una línea en blanco entre párrafos.</label>
       <div class="barra-fmt" role="group" aria-label="Formato del texto de la web">
         <button type="button" class="sec fmt" data-cmd="bold" data-area="texto" aria-pressed="false"><b>Negrita</b></button>
         <button type="button" class="sec fmt" data-cmd="italic" data-area="texto" aria-pressed="false"><i>Cursiva</i></button>
       </div>
       <div id="texto" class="editor grande" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lblTexto" data-ph="Escribí la nota. Marcá un pedazo de texto y tocá Negrita o Cursiva."></div>
       <div class="previa" id="previaTexto" hidden><span class="chica">Así se ve en la web</span><div class="contenido"></div></div>
+      <div class="previa" id="previaIg" hidden><span class="chica">Así se ve en Instagram y Facebook</span><div class="contenido"></div></div>
     </div>
     <label>Link de YouTube (opcional, para entrevistas) <input id="video" inputmode="url" autocomplete="off"></label>
 
@@ -146,7 +137,7 @@
     <button type="button" class="sec" id="probarFb">Probar conexión con Facebook</button>
     <p class="chica" id="resProbarFb" role="status" style="margin-bottom: 1rem"></p>
   </details>
-  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 10 · con Instagram y Facebook</p>
+  <p class="chica" id="version" style="text-align: center; margin: 1.5rem 0 0.5rem">Versión 11 · texto unificado</p>
 </main>
 
 <div id="editor" role="dialog" aria-modal="true" aria-label="Encuadrar imagen" hidden>

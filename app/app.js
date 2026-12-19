@@ -60,12 +60,13 @@ function filaLink(etiqueta, url) {
   return fila;
 }
 
-function textoParaX(titulo, resumen) {
+// Para X se usa el texto de la nota, sin formato (X no lo admite) y sin el link. Máximo 280 caracteres.
+function textoParaX(marcas) {
   const max = 280;
-  let t = titulo.trim();
-  if (resumen && (t + "\n\n" + resumen).length <= max) t += "\n\n" + resumen;
-  if (t.length > max) t = t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
-  return t;
+  let t = partesFormato(marcas).map((p) => p.t).join("").trim();
+  const recortado = t.length > max;
+  if (recortado) t = t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+  return { texto: t, recortado };
 }
 
 function archivoDeBase64(b64) {
@@ -76,8 +77,8 @@ function archivoDeBase64(b64) {
 }
 
 // Botón para postear en Twitter/X con el texto y la foto de Instagram ya cargados.
-function botonTwitter(titulo, resumen, b64Foto) {
-  const texto = textoParaX(titulo, resumen);
+function botonTwitter(marcas, b64Foto) {
+  const { texto, recortado } = textoParaX(marcas);
   const foto = b64Foto ? archivoDeBase64(b64Foto) : null;
   const caja = document.createElement("div");
   caja.className = "accion-x";
@@ -87,9 +88,9 @@ function botonTwitter(titulo, resumen, b64Foto) {
   principal.textContent = "Postear en Twitter";
   const aviso = document.createElement("p");
   aviso.className = "chica";
-  aviso.textContent = foto
+  aviso.textContent = (foto
     ? "Se abre el menú de compartir: elegí X (Twitter) y vas a ver el texto y la foto de Instagram listos para publicar."
-    : "Se abre X con el texto ya escrito.";
+    : "Se abre X con el texto ya escrito.") + (recortado ? " El texto era más largo que 280 caracteres, así que se recortó: revisalo antes de postear." : "");
 
   const acciones = document.createElement("div");
   acciones.className = "acciones";
@@ -217,9 +218,11 @@ function actualizarPrevias() {
       caja.append(parrafo);
     });
   }
-  const ig = aMarcas($("textoIg"));
-  $("previaIg").hidden = !ig;
-  if (ig) $("previaIg").querySelector(".contenido").textContent = aUnicode(ig);
+  // La vista previa de Instagram/Facebook solo aparece si el texto tiene negrita o cursiva y alguno de los dos está marcado.
+  const conFormatoEspecial = web && aUnicode(web) !== web;
+  const sale = $("cInstagram").checked || $("cFacebook").checked;
+  $("previaIg").hidden = !(conFormatoEspecial && sale);
+  if (!$("previaIg").hidden) $("previaIg").querySelector(".contenido").textContent = aUnicode(web);
 }
 
 document.querySelectorAll(".fmt").forEach((boton) => {
@@ -260,7 +263,8 @@ document.querySelectorAll(".editor").forEach((ed) => {
   });
 });
 $("lblTexto").addEventListener("click", () => $("texto").focus());
-$("lblTextoIg").addEventListener("click", () => $("textoIg").focus());
+$("cInstagram").addEventListener("change", actualizarPrevias);
+$("cFacebook").addEventListener("change", actualizarPrevias);
 
 function aBase64(blob) {
   return new Promise((ok, no) => {
@@ -487,8 +491,9 @@ $("form").addEventListener("submit", async (ev) => {
   const video = idVideo($("video").value);
   if (video === null) { mensaje("El link de YouTube no es válido.", true); return; }
   const enInstagram = $("cInstagram").checked;
-  const textoInstagramFinal = aUnicode(aMarcas($("textoIg")));
-  if (textoInstagramFinal.length > 2200) { mensaje("El texto de Instagram, con el formato aplicado, supera el límite. Acortalo o usá menos negrita y cursiva.", true); return; }
+  const enFacebook = $("cFacebook").checked;
+  const textoUnicode = aUnicode(texto);
+  if (enInstagram && textoUnicode.length > 2200) { mensaje("El texto tiene " + textoUnicode.length + " caracteres y Instagram admite hasta 2.200. Acortalo o desmarcá Instagram.", true); return; }
   if (enInstagram && !slots.ig.b64) { mensaje("Para publicar en Instagram falta elegir la imagen de Instagram.", true); return; }
 
   $("enviar").disabled = true;
@@ -499,12 +504,13 @@ $("form").addEventListener("submit", async (ev) => {
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + clave },
       body: JSON.stringify({
         titulo, texto, video,
-        resumen: $("resumen").value.trim(),
+        resumen: "",
         categoria: $("categoria").value,
         destacada: $("destacada").checked,
         instagram: enInstagram,
-        facebook: $("cFacebook").checked,
-        textoInstagram: textoInstagramFinal,
+        facebook: enFacebook,
+        textoInstagram: enInstagram ? textoUnicode : "",
+        textoFacebook: enFacebook ? textoUnicode : "",
         imagen: slots.web.b64,
         imagenInstagram: slots.ig.b64
       })
@@ -533,11 +539,10 @@ $("form").addEventListener("submit", async (ev) => {
       falloFb.textContent = "Facebook: no se pudo publicar (" + String(fb.error).replace(/^Facebook: /, "") + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
       e.append(falloFb);
     }
-    if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), slots.ig.b64));
+    if (!ig || ig.ok) e.append(botonTwitter(texto, slots.ig.b64));
     e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
     $("texto").innerHTML = "";
-    $("textoIg").innerHTML = "";
     actualizarPrevias();
     vaciar("web");
     vaciar("ig");
