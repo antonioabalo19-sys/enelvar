@@ -1,5 +1,27 @@
 [
   {
+    "id": 28,
+    "titulo": "Noche movida en la NBA",
+    "fecha": "2026-12-19",
+    "categoria": "Otros deportes",
+    "resumen": "",
+    "imagen": "imagenes/notas/28.jpg",
+    "video": "",
+    "texto": [
+      "En la noche del viernes, se jugaron doce partidos que dejaron varios momentos destacados.",
+      "En el encuentro mas atractivo en la previa, Los Angeles Lakers derrotaron claramente 131-116 a Minnesota Timberwolves con una gran noche del duo Doncic-Reaves que anotaron 42 y 35 puntos respectivamente.",
+      "Otro partido esperado que terminó en paliza fue el de Houston Rockets que venció 131-104 a Memphis Grizzlies con Alperen Sengün que fue figura con 25 puntos.",
+      "Toronto Raptors y Golden State Warriors disputaron el mejor encuentro de la noche con triunfo muy polémico para los canadienses que derrotaron a los de la Bahia 115-112 con un inspirado Immanuel Quickley que se despachó con 30 puntos.",
+      "Tambien hubo tres grandes sorpresas ya que Chicago Bulls, Charlotte Hornets y Washington Wizards derrotaron a San Antonio Spurs, Oklahoma City Thunder y New York Knicks respectivamente.",
+      "Otros resultados Cleveland Cavaliers 109-118 Detroit Pistons",
+      "Los Angeles Clippers 109-117 Miami Heat",
+      "Phoenix Suns 119-113 Milwaukee Bucks",
+      "Sacramento Kings 123-112 New Orleans Pelicans",
+      "Utah Jazz 129-144 Boston Celtics",
+      "Orlando Magic 101-97 Brooklyn Nets"
+    ]
+  },
+  {
     "id": 27,
     "titulo": "Torque se refuerza con dos figuras de Progreso",
     "fecha": "2026-12-19",
