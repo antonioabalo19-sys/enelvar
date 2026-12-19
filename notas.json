@@ -1,5 +1,19 @@
 [
   {
+    "id": 24,
+    "titulo": "Bayern volvió a la victoria",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "Bundesliga",
+    "imagen": "imagenes/notas/24.jpg",
+    "video": "",
+    "texto": [
+      "Bayern Munich derrotó 2-0 al Werder Bremen recuperandose a la derrota sufrida en la fecha pasada.",
+      "Luis Diaz y Dayot Upamecano anotaron los goles para los de Kompany que de esta manera se ponen a un punto del Borussia Dortmund.",
+      "POSICIONES 1- Borussia Dortmund 30 puntos +12 2- Bayern Munich 29 puntos +21 3- Bayer Leverkusen 28 puntos +13 4- Friburgo 27 puntos +14 5- RB Leipzig 22 puntos +13"
+    ]
+  },
+  {
     "id": 23,
     "titulo": "Viernes de goleadas",
     "fecha": "2026-12-18",
