@@ -1,5 +1,18 @@
 [
   {
+    "id": 22,
+    "titulo": "Francisco Calvo fue presentado en Junior",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/22.jpg",
+    "video": "",
+    "texto": [
+      "El zaguero costarricense fue presentado oficialemente como nuevo jugador de Junior de Barranquilla.",
+      "Nacional recibió 350.000 dólares por el pase del futbolista que fue clave en el segundo semestre del año."
+    ]
+  },
+  {
     "id": 21,
     "titulo": "Cerro tiene nuevo técnico",
     "fecha": "2026-12-18",
