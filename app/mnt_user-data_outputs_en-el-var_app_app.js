@@ -178,35 +178,36 @@ function pintarFormato(contenedor, texto) {
   });
 }
 
-// n = 2 (negrita) o 1 (cursiva): pone o saca las marcas alrededor de lo seleccionado.
-function alternar(idArea, n) {
-  const t = $(idArea);
-  if (t.selectionStart === t.selectionEnd) t.setRangeText("texto", t.selectionStart, t.selectionEnd, "select");
-  const a = t.selectionStart;
-  const b = t.selectionEnd;
-  const v = t.value;
-  let izq = 0;
-  while (v[a - 1 - izq] === "*") izq++;
-  let der = 0;
-  while (v[b + der] === "*") der++;
-  const m = Math.min(izq, der);
-  const quitar = n === 2 ? m >= 2 : m % 2 === 1;
-  const marca = "*".repeat(n);
-  if (quitar) {
-    t.value = v.slice(0, a - n) + v.slice(a, b) + v.slice(b + n);
-    t.setSelectionRange(a - n, b - n);
-  } else {
-    t.value = v.slice(0, a) + marca + v.slice(a, b) + marca + v.slice(b);
-    t.setSelectionRange(a + n, b + n);
-  }
-  t.focus();
-  t.dispatchEvent(new Event("input"));
+// Convierte lo que se ve en el editor (con negrita y cursiva reales) al texto con marcas ** y *.
+function aMarcas(editor) {
+  let salida = "";
+  const envolver = (texto, negrita, cursiva) => {
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(texto);
+    if (!m[2] || (!negrita && !cursiva)) return texto;
+    const marca = negrita && cursiva ? "***" : negrita ? "**" : "*";
+    return m[1] + marca + m[2] + marca + m[3];
+  };
+  const recorrer = (nodo, negrita, cursiva) => {
+    if (nodo.nodeType === 3) { salida += envolver(nodo.nodeValue.replace(/\u00a0/g, " "), negrita, cursiva); return; }
+    if (nodo.nodeType !== 1) return;
+    const tag = nodo.tagName;
+    if (tag === "BR") { salida += "\n"; return; }
+    const estilo = nodo.style || {};
+    const nb = negrita || tag === "B" || tag === "STRONG" || estilo.fontWeight === "bold" || Number(estilo.fontWeight) >= 600;
+    const ni = cursiva || tag === "I" || tag === "EM" || estilo.fontStyle === "italic";
+    const bloque = tag === "DIV" || tag === "P";
+    if (bloque && salida && !salida.endsWith("\n")) salida += "\n";
+    nodo.childNodes.forEach((hijo) => recorrer(hijo, nb, ni));
+    if (bloque && !salida.endsWith("\n")) salida += "\n";
+  };
+  editor.childNodes.forEach((n) => recorrer(n, false, false));
+  return salida.replace(/\n{3,}/g, "\n\n").trim();
 }
 
 function actualizarPrevias() {
-  const web = $("texto").value;
-  $("previaTexto").hidden = !web.includes("*");
-  if (!$("previaTexto").hidden) {
+  const web = aMarcas($("texto"));
+  $("previaTexto").hidden = !web;
+  if (web) {
     const caja = $("previaTexto").querySelector(".contenido");
     caja.replaceChildren();
     web.split(/\n\s*\n/).filter((p) => p.trim()).forEach((p) => {
@@ -216,14 +217,50 @@ function actualizarPrevias() {
       caja.append(parrafo);
     });
   }
-  const ig = $("textoIg").value;
-  $("previaIg").hidden = !ig.includes("*");
-  if (!$("previaIg").hidden) $("previaIg").querySelector(".contenido").textContent = aUnicode(ig);
+  const ig = aMarcas($("textoIg"));
+  $("previaIg").hidden = !ig;
+  if (ig) $("previaIg").querySelector(".contenido").textContent = aUnicode(ig);
 }
 
-document.querySelectorAll(".fmt").forEach((b) => b.addEventListener("click", () => alternar(b.dataset.area, Number(b.dataset.n))));
-$("texto").addEventListener("input", actualizarPrevias);
-$("textoIg").addEventListener("input", actualizarPrevias);
+document.querySelectorAll(".fmt").forEach((boton) => {
+  // Evita que el botón le saque la selección al texto.
+  boton.addEventListener("pointerdown", (e) => e.preventDefault());
+  boton.addEventListener("mousedown", (e) => e.preventDefault());
+  boton.addEventListener("click", () => {
+    const editor = $(boton.dataset.area);
+    editor.focus();
+    document.execCommand(boton.dataset.cmd);
+    actualizarPrevias();
+    actualizarBotones();
+  });
+});
+
+function actualizarBotones() {
+  const sel = window.getSelection();
+  if (!sel || !sel.anchorNode) return;
+  document.querySelectorAll(".editor").forEach((ed) => {
+    if (!ed.contains(sel.anchorNode)) return;
+    document.querySelectorAll('.fmt[data-area="' + ed.id + '"]').forEach((b) => {
+      b.setAttribute("aria-pressed", String(document.queryCommandState(b.dataset.cmd)));
+    });
+  });
+}
+document.addEventListener("selectionchange", actualizarBotones);
+
+document.querySelectorAll(".editor").forEach((ed) => {
+  ed.addEventListener("input", () => {
+    if (ed.textContent === "") ed.innerHTML = "";
+    actualizarPrevias();
+  });
+  // Al pegar, entra solo el texto (sin el formato de donde se copió).
+  ed.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, t);
+  });
+});
+$("lblTexto").addEventListener("click", () => $("texto").focus());
+$("lblTextoIg").addEventListener("click", () => $("textoIg").focus());
 
 function aBase64(blob) {
   return new Promise((ok, no) => {
@@ -444,13 +481,13 @@ $("form").addEventListener("submit", async (ev) => {
   if (!url || !clave) { $("conexion").open = true; mensaje("Completá la dirección del servicio y la clave en \"Conexión\".", true); return; }
 
   const titulo = $("titulo").value.trim();
-  const texto = $("texto").value.trim();
+  const texto = aMarcas($("texto"));
   if (titulo.length < 3) { mensaje("Falta el título.", true); return; }
   if (texto.length < 3) { mensaje("Falta el texto de la nota.", true); return; }
   const video = idVideo($("video").value);
   if (video === null) { mensaje("El link de YouTube no es válido.", true); return; }
   const enInstagram = $("cInstagram").checked;
-  const textoInstagramFinal = aUnicode($("textoIg").value.trim());
+  const textoInstagramFinal = aUnicode(aMarcas($("textoIg")));
   if (textoInstagramFinal.length > 2200) { mensaje("El texto de Instagram, con el formato aplicado, supera el límite. Acortalo o usá menos negrita y cursiva.", true); return; }
   if (enInstagram && !slots.ig.b64) { mensaje("Para publicar en Instagram falta elegir la imagen de Instagram.", true); return; }
 
@@ -466,6 +503,7 @@ $("form").addEventListener("submit", async (ev) => {
         categoria: $("categoria").value,
         destacada: $("destacada").checked,
         instagram: enInstagram,
+        facebook: $("cFacebook").checked,
         textoInstagram: textoInstagramFinal,
         imagen: slots.web.b64,
         imagenInstagram: slots.ig.b64
@@ -486,9 +524,20 @@ $("form").addEventListener("submit", async (ev) => {
       fallo.textContent = "Instagram: no se pudo publicar (" + ig.error + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
       e.append(fallo);
     }
+    const fb = datos.canales.facebook;
+    if (fb && fb.ok) {
+      e.append(filaLink("Facebook", fb.permalink));
+    } else if (fb) {
+      const falloFb = document.createElement("p");
+      falloFb.className = "error";
+      falloFb.textContent = "Facebook: no se pudo publicar (" + String(fb.error).replace(/^Facebook: /, "") + "). La nota ya está en la web: no la envíes de nuevo o se va a duplicar.";
+      e.append(falloFb);
+    }
     if (!ig || ig.ok) e.append(botonTwitter(titulo, $("resumen").value.trim(), slots.ig.b64));
     e.scrollIntoView({ block: "center", behavior: "smooth" });
     $("form").reset();
+    $("texto").innerHTML = "";
+    $("textoIg").innerHTML = "";
     actualizarPrevias();
     vaciar("web");
     vaciar("ig");
@@ -513,6 +562,24 @@ $("probarIg").addEventListener("click", async () => {
     if (d.coincide && d.usuario) salida.textContent = "Conectado a la cuenta @" + d.usuario + ".";
     else if (d.cuentas.length) salida.textContent = "El token da acceso a: " + d.cuentas.map((u) => "@" + u).join(", ") + ". Si hay más de una, hay que cargar IG_USER_ID con la del medio.";
     else salida.textContent = "El token no tiene ninguna cuenta de Instagram asignada.";
+  } catch (err) {
+    salida.textContent = "Error: " + err.message;
+  }
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
+});
+
+$("probarFb").addEventListener("click", async () => {
+  const url = $("url").value.trim().replace(/\/$/, "");
+  const clave = $("clave").value;
+  const salida = $("resProbarFb");
+  if (!url || !clave) { salida.textContent = "Completá la dirección del servicio y la clave."; return; }
+  salida.textContent = "Probando…";
+  salida.scrollIntoView({ block: "center", behavior: "smooth" });
+  try {
+    const r = await fetch(url + "/facebook/probar", { method: "POST", headers: { Authorization: "Bearer " + clave } });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo probar");
+    salida.textContent = "Conectado a la página «" + d.pagina + "»." + (d.conTokenDePagina ? "" : " (Se usará el token tal cual; si al publicar falla, avisame.)");
   } catch (err) {
     salida.textContent = "Error: " + err.message;
   }
