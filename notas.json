@@ -1,5 +1,19 @@
 [
   {
+    "id": 20,
+    "titulo": "¿Abel vuelve a Brasil?",
+    "fecha": "2026-12-18",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/20.jpg",
+    "video": "",
+    "texto": [
+      "Abel Hernandez estaría en el radar de Inter de Porto Alegre para una posible vuelta del centrodelantero",
+      "El club de Río Grande do Sul, quien descendió este año, debería dejarle una suma de dinero al aurinegro ya la Joya tiene contrato hasta diciembre del 2027."
+    ],
+    "destacada": true
+  },
+  {
     "id": 19,
     "titulo": "Yuri Oyarzo cerca de emigrar",
     "fecha": "2026-12-17",
