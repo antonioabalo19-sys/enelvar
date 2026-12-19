@@ -1,5 +1,18 @@
 [
   {
+    "id": 27,
+    "titulo": "Torque se refuerza con dos figuras de Progreso",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/27.jpg",
+    "video": "",
+    "texto": [
+      "El conjunto \"Ciudadano\" se hará con los servicios de Agustín Pinheiro y Hernán Carroso.",
+      "Ambos futbolistas que vienen de ser de las figuras del club de La Teja, firmarán contrato en los proximos dias."
+    ]
+  },
+  {
     "id": 26,
     "titulo": "Mauricio Lemos no continuará en Peñarol",
     "fecha": "2026-12-19",
