@@ -77,7 +77,7 @@ function tarjeta(n, grande) {
   cuerpo.append(
     el("span", "cat", n.categoria),
     el(grande ? "h2" : "h3", null, n.titulo),
-    el("p", "resumen", n.resumen || ""),
+    ...(n.resumen ? [el("p", "resumen", n.resumen)] : []),
     el("time", "fecha", fecha(n.fecha))
   );
   a.append(imagen(n), cuerpo);
