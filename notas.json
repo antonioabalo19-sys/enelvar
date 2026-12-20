@@ -1,5 +1,19 @@
 [
   {
+    "id": 31,
+    "titulo": "River Plate campeón del Trofeo de Campeones.",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/31.jpg",
+    "video": "",
+    "texto": [
+      "**El conjunto \"Millonario\" goleó 4-0 a Belgrano para consagrarse campeón del Trofeo de Campeones.**",
+      "**Sebastián Driussi, Thiago Almada, Gonzalo Montiel y Angel Correa fueron los autores de la goleada para el conjunto riverplatense que fue ampliamente superior durante todo el encuentro, teniendo justamente hoy su mejor rendimiento en la temporada.**",
+      "**De esta manera los dirigidos por Ponzio cierran un turbulento año ganando dos titulos en seis dias.**"
+    ]
+  },
+  {
     "id": 30,
     "titulo": "River Plate campeón del Trofeo de Campeones",
     "fecha": "2026-12-19",
