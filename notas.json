@@ -1,5 +1,19 @@
 [
   {
+    "id": 32,
+    "titulo": "Deportivo Maldonado tiene avanzado el fichaje de un futbolista de Nacional",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/32.jpg",
+    "video": "",
+    "texto": [
+      "**Benjamín Nuñez está muy cerca de convertirse en nuevo jugador de Deportivo Maldonado.**",
+      "**Se están ultimando detalles entre los fernandinos y Nacional, será un prestamo sin cargo y con un porcentaje con vidriera.**",
+      "**El ex Oriental solo disputó cuatro partidos con el \"Tricolor\".**"
+    ]
+  },
+  {
     "id": 31,
     "titulo": "River Plate campeón del Trofeo de Campeones.",
     "fecha": "2026-12-19",
