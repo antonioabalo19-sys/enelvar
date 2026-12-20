@@ -1,5 +1,19 @@
 [
   {
+    "id": 30,
+    "titulo": "River Plate campeón del Trofeo de Campeones",
+    "fecha": "2026-12-19",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/30.jpg",
+    "video": "",
+    "texto": [
+      "**El conjunto millonario goleó 4-0 a Belgrano para consagrarse campeón del Trofeo de Campeones.**",
+      "**Sebastián Driussi, Thiago Almada, Gonzalo Montiel y Angel Correa fueron los que marcaron en una gran goleada para los de Ponzio que fueron ampliamente dominadores del juego, haciendo recordar en su juego a los mejores años del conjunto riverplatense.**",
+      "**De esta manera el \"Millonario\" cierra un año dificil con dos titulos en seis dias.**"
+    ]
+  },
+  {
     "id": 29,
     "titulo": "Diego Laxalt tampoco sigue en Peñatol",
     "fecha": "2026-12-19",
