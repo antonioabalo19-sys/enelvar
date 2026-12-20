@@ -1,5 +1,20 @@
 [
   {
+    "id": 35,
+    "titulo": "Sufrido triunfo del Arsenal ante el Manchester United",
+    "fecha": "2026-12-20",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/35.jpg",
+    "video": "",
+    "texto": [
+      "**Arsenal derrotó 3-2 al Manchester United en un partidazo que le permite mantener la ventaja de puntos ante el Manchester City.**",
+      "**Los \"Gunners\" fueron superiores en el primer tiempo sacando dos goles de ventaja, con el golazo de Christos Tzolis y un cabezazo de Piero Hincapie, siendo los primers goles en la temporada de ambos futbolistas. En la ultima jugada del primer tiempo, Bruno Fernandes de penal descontó para el United.**",
+      "**Para el segundo tiempo, Pochettino hizo un cambio de esquema para buscar el empate pero en solo cuatro minutos, Kai Havertz volvia a poner dos goles de ventaja para los de Arteta, rampidamente Bruno Fernandes de cabeza ponia su doblete persona y volvia a poner a los \"Red Devils\" a tan solo un gol de empatarlo, posterior al descuento, se vieron los mejores minutos del United en mucho, siendo muy superiores al Arsenal pero no lograron traducir esa mejora en el resultado, fallando varias ocasiones.**",
+      "**Gran victoria para el Arsenal que sigue sacandole seis puntos de ventaja al City, mientras que el Manchester United quedó ultimo en la Premier con solo once puntos.**"
+    ]
+  },
+  {
     "id": 34,
     "titulo": "Cooper Flag hace historia",
     "fecha": "2026-12-20",
