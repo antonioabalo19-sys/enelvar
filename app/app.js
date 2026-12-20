@@ -425,8 +425,108 @@ function mostrar(clave) {
   $("editar" + s.P).hidden = !hay;
   $("quitar" + s.P).hidden = !hay;
   $("usarWeb").hidden = !slots.web.archivo;
-  if (clave === "ig") $("cInstagram").checked = hay;
+  if (clave === "ig") { $("cInstagram").checked = hay || extrasIg.length > 0; pintarGaleria(); }
 }
+
+/* ---------- Más fotos para Instagram (carrusel) ---------- */
+const extrasIg = [];
+const MAX_EXTRAS = 9;
+
+function pintarGaleria() {
+  const g = $("galeriaIg");
+  g.replaceChildren();
+  extrasIg.forEach((f, i) => {
+    const mini = document.createElement("div");
+    mini.className = "mini";
+    const foto = document.createElement("button");
+    foto.type = "button";
+    foto.className = "foto";
+    foto.setAttribute("aria-label", "Encuadrar de nuevo la foto " + (i + 2));
+    const img = document.createElement("img");
+    img.src = f.url;
+    img.alt = "Foto " + (i + 2) + " de Instagram";
+    foto.append(img);
+    foto.addEventListener("click", () => reencuadrarExtra(i));
+    const botones = document.createElement("div");
+    botones.className = "botones";
+    const boton = (texto, etiqueta, accion, apagado) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sec";
+      b.textContent = texto;
+      b.setAttribute("aria-label", etiqueta);
+      b.disabled = Boolean(apagado);
+      b.addEventListener("click", accion);
+      return b;
+    };
+    botones.append(
+      boton("◀", "Mover a la izquierda", () => moverExtra(i, -1), i === 0),
+      boton("▶", "Mover a la derecha", () => moverExtra(i, 1), i === extrasIg.length - 1),
+      boton("✕", "Quitar esta foto", () => quitarExtra(i))
+    );
+    mini.append(foto, botones);
+    g.append(mini);
+  });
+  const total = extrasIg.length + (slots.ig.b64 ? 1 : 0);
+  $("contadorExtra").textContent = extrasIg.length
+    ? "Instagram va a publicar un carrusel de " + total + " fotos. La primera es la foto principal."
+    : "";
+  $("agregarExtra").hidden = extrasIg.length >= MAX_EXTRAS;
+}
+
+async function agregarExtras(archivos) {
+  for (const archivo of archivos) {
+    if (extrasIg.length >= MAX_EXTRAS) break;
+    let r;
+    try {
+      r = await abrirEditor(archivo, 1080, 1440);
+    } catch (e) {
+      mensaje("No se pudo abrir una de las fotos. Probá con otra.", true);
+      continue;
+    }
+    if (!r) break; // cancelaste: no se siguen abriendo las demás
+    extrasIg.push({ archivo, b64: r.b64, url: r.url });
+    pintarGaleria();
+  }
+  if (extrasIg.length) $("cInstagram").checked = true;
+}
+
+async function reencuadrarExtra(i) {
+  const f = extrasIg[i];
+  let r;
+  try { r = await abrirEditor(f.archivo, 1080, 1440); } catch (e) { return; }
+  if (!r) return;
+  URL.revokeObjectURL(f.url);
+  f.b64 = r.b64;
+  f.url = r.url;
+  pintarGaleria();
+}
+
+function moverExtra(i, d) {
+  const j = i + d;
+  if (j < 0 || j >= extrasIg.length) return;
+  [extrasIg[i], extrasIg[j]] = [extrasIg[j], extrasIg[i]];
+  pintarGaleria();
+}
+
+function quitarExtra(i) {
+  URL.revokeObjectURL(extrasIg[i].url);
+  extrasIg.splice(i, 1);
+  pintarGaleria();
+}
+
+function vaciarExtras() {
+  extrasIg.forEach((f) => URL.revokeObjectURL(f.url));
+  extrasIg.length = 0;
+  pintarGaleria();
+}
+
+$("agregarExtra").addEventListener("click", () => $("archivoExtra").click());
+$("archivoExtra").addEventListener("change", () => {
+  const elegidos = [...$("archivoExtra").files].slice(0, MAX_EXTRAS - extrasIg.length);
+  $("archivoExtra").value = "";
+  if (elegidos.length) agregarExtras(elegidos);
+});
 
 function vaciar(clave) {
   const s = slots[clave];
@@ -492,6 +592,8 @@ $("form").addEventListener("submit", async (ev) => {
   if (video === null) { mensaje("El link de YouTube no es válido.", true); return; }
   const enInstagram = $("cInstagram").checked;
   const enFacebook = $("cFacebook").checked;
+  const extras = enInstagram ? extrasIg.map((f) => f.b64) : [];
+  if (extras.length && !slots.ig.b64) { mensaje("Para el carrusel falta la foto principal de Instagram (la primera).", true); return; }
   const textoUnicode = aUnicode(texto);
   if (enInstagram && textoUnicode.length > 2200) { mensaje("El texto tiene " + textoUnicode.length + " caracteres y Instagram admite hasta 2.200. Acortalo o desmarcá Instagram.", true); return; }
   if (enInstagram && !slots.ig.b64) { mensaje("Para publicar en Instagram falta elegir la imagen de Instagram.", true); return; }
@@ -512,7 +614,8 @@ $("form").addEventListener("submit", async (ev) => {
         textoInstagram: enInstagram ? textoUnicode : "",
         textoFacebook: enFacebook ? textoUnicode : "",
         imagen: slots.web.b64,
-        imagenInstagram: slots.ig.b64
+        imagenInstagram: slots.ig.b64,
+        imagenesInstagram: extras
       })
     });
     const datos = await r.json();
@@ -522,7 +625,7 @@ $("form").addEventListener("submit", async (ev) => {
     const e = mensaje("¡Publicada! Estos son los links para copiar:");
     e.append(filaLink("Web (se ve en uno o dos minutos)", web.url));
     if (ig && ig.ok) {
-      if (ig.permalink) e.append(filaLink("Instagram", ig.permalink));
+      if (ig.permalink) e.append(filaLink(ig.fotos > 1 ? "Instagram (carrusel de " + ig.fotos + " fotos)" : "Instagram", ig.permalink));
       else e.append(document.createTextNode("Instagram: publicada (Instagram no devolvió el link; buscala en el perfil)."));
     } else if (ig) {
       const fallo = document.createElement("p");
@@ -544,6 +647,7 @@ $("form").addEventListener("submit", async (ev) => {
     $("form").reset();
     $("texto").innerHTML = "";
     actualizarPrevias();
+    vaciarExtras();
     vaciar("web");
     vaciar("ig");
   } catch (err) {
