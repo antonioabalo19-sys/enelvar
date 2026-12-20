@@ -1,5 +1,21 @@
 [
   {
+    "id": 34,
+    "titulo": "Cooper Flag hace historia",
+    "fecha": "2026-12-20",
+    "categoria": "Otros deportes",
+    "resumen": "",
+    "imagen": "imagenes/notas/34.jpg",
+    "video": "",
+    "texto": [
+      "**En la noche de ayer se disputaron cuatro partidos que dejó como mas destacado la historica actuación dd Cooper Flag.**",
+      "**El adolescente, en su último partido con 19 años,fue completamente imparable anotando 48 puntos en la victoria de Dallas Mavericks 128-107 ante Chicago Bulls. Flag igualó a LeBron James como el jugador con mas partidos anotando mas de treinta puntos antes de llegar a los veinte años.**",
+      "**Triunfazo de Los Angeles Lakers, que en un back-to-back y sin Luka Doncic, derrotó 114-106 ante unos Denver Nuggets que estrenaban nuevos fichajes. Austin Reaves y Quentin Grimes fueron los grandes autores de la victoria con 27 y 25 puntos respectivamente.**",
+      "**Atlanta Hawks venció 99-91 a Orlando Magic en un duelo importante por los puestos de Playoffs en la Conferencia Este. Nickeil Alexander-Walker volvió a ser la cara del equipo con 24 puntos, 7 rebotes y 6 asistencias.**",
+      "**Portland Trail Blazers sufrió para volver a la senda del triunfo al ganarle 119-108 a Charlotte Hornets, en un encuentro mal disputado por los de Obregon, se encontraron con una gran versión de Ja Morant que con 31 puntos demuestra que sigue teniendo nivel de estrella.**"
+    ]
+  },
+  {
     "id": 33,
     "titulo": "Gastón Silva jugará en Bolivia",
     "fecha": "2026-12-20",
