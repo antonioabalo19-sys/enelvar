@@ -1,5 +1,19 @@
 [
   {
+    "id": 33,
+    "titulo": "Gastón Silva jugará en Bolivia",
+    "fecha": "2026-12-20",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/33.jpg",
+    "video": "",
+    "texto": [
+      "🇺🇾**Gastón Silva fue presentado como nuevo jugador de Guabirá**",
+      "El defensor que en la pasada temporada disputó la Liga Uruguaya con Progreso, partió a Bolivia donde jugará en el 2027.",
+      "El ex Peñarol llega al club boliviano que terminó octavo en la tabla de posiciones en este año"
+    ]
+  },
+  {
     "id": 32,
     "titulo": "Deportivo Maldonado tiene avanzado el fichaje de un futbolista de Nacional",
     "fecha": "2026-12-19",
