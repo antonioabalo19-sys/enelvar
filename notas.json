@@ -1,5 +1,18 @@
 [
   {
+    "id": 37,
+    "titulo": "Llegó una oferta de Rusia por Agustín Rogel.",
+    "fecha": "2026-12-21",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/37.jpg",
+    "video": "",
+    "texto": [
+      "El zaguero de Nacional recibió una oferta del Krylia Sovetov Samara del futbol ruso.",
+      "Rogel prioriza quedarse en Nacional, tiene intenciones de quedarse a cumplir su contrato ya que tomó la decisión de volver a Uruguay junto a su familia."
+    ]
+  },
+  {
     "id": 36,
     "titulo": "Peñarol tiene avanzada la renovación de Eric Remedi",
     "fecha": "2026-12-21",
