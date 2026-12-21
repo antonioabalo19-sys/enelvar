@@ -1,5 +1,19 @@
 [
   {
+    "id": 39,
+    "titulo": "Sergio Rochet suena fuerte Estudiantes de La Plata",
+    "fecha": "2026-12-21",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/39.jpg",
+    "video": "",
+    "texto": [
+      "**Sergio Rochet podria ser traspasado en este mercado a Estudiantes de La Plata.**",
+      "Luego del retiro de Fernando Muslera, el pincha tiene grandes chances de contratar al arquero ex Nacional, Sergio Rochet"
+    ],
+    "destacada": true
+  },
+  {
     "id": 38,
     "titulo": "Gonzalo Carneiro nuevo jugador de Atlético Tucumán",
     "fecha": "2026-12-21",
@@ -10,8 +24,7 @@
     "texto": [
       "El delantero ex Nacional tiene un acuerso para ser nuevo jugador del conjunto tucumano.",
       "Firmará contrato por un año con el club argentino. Viene de tener una inactividad de seis meses luego de rescindir contrato con el tricolor."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 37,
