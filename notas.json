@@ -1,5 +1,19 @@
 [
   {
+    "id": 38,
+    "titulo": "Gonzalo Carneiro nuevo jugador de Atlético Tucumán",
+    "fecha": "2026-12-21",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/38.jpg",
+    "video": "",
+    "texto": [
+      "El delantero ex Nacional tiene un acuerso para ser nuevo jugador del conjunto tucumano.",
+      "Firmará contrato por un año con el club argentino. Viene de tener una inactividad de seis meses luego de rescindir contrato con el tricolor."
+    ],
+    "destacada": true
+  },
+  {
     "id": 37,
     "titulo": "Llegó una oferta de Rusia por Agustín Rogel.",
     "fecha": "2026-12-21",
@@ -259,8 +273,7 @@
     "texto": [
       "Abel Hernandez estaría en el radar de Inter de Porto Alegre para una posible vuelta del centrodelantero",
       "El club de Río Grande do Sul, quien descendió este año, debería dejarle una suma de dinero al aurinegro ya la Joya tiene contrato hasta diciembre del 2027."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 19,
