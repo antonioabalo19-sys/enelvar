@@ -1,5 +1,20 @@
 [
   {
+    "id": 40,
+    "titulo": "Isasmendi a un paso de Nacional",
+    "fecha": "2026-12-21",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/40.jpg",
+    "video": "",
+    "texto": [
+      "**El futbolista de Cerrito está muy cerca de convertirse en nuevo jugador de Nacional.**",
+      "**La operación se haría en un prestamo por un año. Daniel Carreño dio luz verde a su llegada, entre el club y el futbolista hay un acuerdo.**",
+      "**Lo que resta definir es si se agrega una opción de compra y el porcentaje que podria adquirir Nacional.**"
+    ],
+    "destacada": true
+  },
+  {
     "id": 39,
     "titulo": "Sergio Rochet suena fuerte Estudiantes de La Plata",
     "fecha": "2026-12-21",
@@ -10,8 +25,7 @@
     "texto": [
       "**Sergio Rochet podria ser traspasado en este mercado a Estudiantes de La Plata.**",
       "Luego del retiro de Fernando Muslera, el pincha tiene grandes chances de contratar al arquero ex Nacional, Sergio Rochet"
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 38,
