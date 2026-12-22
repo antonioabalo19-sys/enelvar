@@ -1,5 +1,19 @@
 [
   {
+    "id": 44,
+    "titulo": "Se enfrió el regreso de Federico Martinez",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/44.jpg",
+    "video": "",
+    "texto": [
+      "**El empresario del jugador tuvo una reunión para tratar el tema y la negociación no llegó a buen puerto.**",
+      "**Las pretensiones del grupo que lo representa y lo que lo ofreció el club están muy lejos de acercarse.**",
+      "**Martinez esperará por ofertas del exterior.**"
+    ]
+  },
+  {
     "id": 43,
     "titulo": "Isasmendi solo quiere jugar en Nacional",
     "fecha": "2026-12-22",
