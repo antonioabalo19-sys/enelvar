@@ -1,5 +1,19 @@
 [
   {
+    "id": 47,
+    "titulo": "Nacional va por el regreso de Gabriel Baez",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/47.jpg",
+    "video": "",
+    "texto": [
+      "**El futbolista de Talleres de Cordoba es el principal apuntado para reforzar el lateral izquierdo.**",
+      "**Le queda un año mas de contrato con el club argentino pero su deseo es volver a Uruguay.**",
+      "**Ya existieron los primeros contactos, es el favorito del area deportiva y cuerpo técnico.**"
+    ]
+  },
+  {
     "id": 46,
     "titulo": "Jorge Fosatti no continuará en Liverpool",
     "fecha": "2026-12-22",
