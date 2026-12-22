@@ -1,5 +1,19 @@
 [
   {
+    "id": 46,
+    "titulo": "Jorge Fosatti no continuará en Liverpool",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/46.jpg",
+    "video": "",
+    "texto": [
+      "**El conjunto negriazul anunció que Jorge Fosatti no seguirá siendo su director técnico.**",
+      "**El entrenador de 74 años estuvo a cargo del equipo durante treinta y tres partidos, donde registró dieciocho triunfos, ocho empates y siete derrotas. Se consagró campeón del Clausura**"
+    ],
+    "destacada": true
+  },
+  {
     "id": 45,
     "titulo": "Nacional realizó una oferta por Christian Ebere",
     "fecha": "2026-12-22",
@@ -77,8 +91,7 @@
       "**El futbolista de Cerrito está muy cerca de convertirse en nuevo jugador de Nacional.**",
       "**La operación se haría en un prestamo por un año. Daniel Carreño dio luz verde a su llegada, entre el club y el futbolista hay un acuerdo.**",
       "**Lo que resta definir es si se agrega una opción de compra y el porcentaje que podria adquirir Nacional.**"
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 39,
