@@ -1,5 +1,18 @@
 [
   {
+    "id": 45,
+    "titulo": "Nacional realizó una oferta por Christian Ebere",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/45.jpg",
+    "video": "",
+    "texto": [
+      "**El tricolor busca repatriar al nigeriano mediante un préstamo, Cruz Azul estaria dispuesto a cederlo.**",
+      "**Hay otros clubes del fútbol mexicano que también estan interesados en el delantero.**"
+    ]
+  },
+  {
     "id": 44,
     "titulo": "Se enfrió el regreso de Federico Martinez",
     "fecha": "2026-12-22",
