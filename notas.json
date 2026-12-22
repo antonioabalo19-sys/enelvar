@@ -1,5 +1,18 @@
 [
   {
+    "id": 42,
+    "titulo": "Mathias Laborda fue presentado como nuevo jugador de Pumas UNAM",
+    "fecha": "2026-12-21",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/42.jpg",
+    "video": "",
+    "texto": [
+      "A tan solo setenta y dos horas despues de haberle dado al Vancouver Whitecaps su primer titulo de MLS, el zaguero de 27 años fue oficializado por el conjunto mexicano.",
+      "Firmó contrato por cuatro años."
+    ]
+  },
+  {
     "id": 41,
     "titulo": "¿Del manya a la cuchilla?",
     "fecha": "2026-12-21",
