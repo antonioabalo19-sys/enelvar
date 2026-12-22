@@ -1,5 +1,18 @@
 [
   {
+    "id": 50,
+    "titulo": "Benjamín Nuñez rumbo al este",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/50.jpg",
+    "video": "",
+    "texto": [
+      "El lateral izquierdo de Nacional jugara a préstamo en Deportivo Maldonado.",
+      "Los clubes se encuentran ultimando detalles de la opción de compra. La cesión será por un año."
+    ]
+  },
+  {
     "id": 49,
     "titulo": "Renzo López nuevo fichaje de Albion.",
     "fecha": "2026-12-22",
