@@ -1,5 +1,18 @@
 [
   {
+    "id": 43,
+    "titulo": "Isasmendi solo quiere jugar en Nacional",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/43.jpg",
+    "video": "",
+    "texto": [
+      "**El delantero de Cerrito ha rechazado todas las ofertas que le han llegado porque solo quiere jugar en Nacional.**",
+      "**Entre el jugador y Nacional llegaron a un acuerdo personal, sin embargo el conjunto auriverde solo quiere venderlo.**"
+    ]
+  },
+  {
     "id": 42,
     "titulo": "Mathias Laborda fue presentado como nuevo jugador de Pumas UNAM",
     "fecha": "2026-12-21",
