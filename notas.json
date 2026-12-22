@@ -1,5 +1,18 @@
 [
   {
+    "id": 49,
+    "titulo": "Renzo López nuevo fichaje de Albion.",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/49.jpg",
+    "video": "",
+    "texto": [
+      "El delantero de 32 años llega al Pionero como agente libre luego de rescindir contrato en el Ceará.",
+      "Firmará su vinculo por una temporada y de esta manera regresa al fútbol uruguayo luego de seis años."
+    ]
+  },
+  {
     "id": 48,
     "titulo": "Peñaroo avanza por Ignacio Laquintana",
     "fecha": "2026-12-22",
