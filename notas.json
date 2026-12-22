@@ -1,5 +1,18 @@
 [
   {
+    "id": 48,
+    "titulo": "Peñaroo avanza por Ignacio Laquintana",
+    "fecha": "2026-12-22",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/48.jpg",
+    "video": "",
+    "texto": [
+      "**El carbonero nuevamente vuelve a estar interesado en el regreso del extremo derecho de 27 años.**",
+      "**Su pase pertenece al RedBull Bragantino, viene de sumar pocos minutos en el Vitoria.**"
+    ]
+  },
+  {
     "id": 47,
     "titulo": "Nacional va por el regreso de Gabriel Baez",
     "fecha": "2026-12-22",
