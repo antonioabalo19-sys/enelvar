@@ -1,7 +1,7 @@
-const CATEGORIAS = ["Entrevistas", "Fútbol", "Otros deportes"];
+const CATEGORIAS = ["Entrevistas", "Fútbol", "Mercado de pases", "Otros deportes"];
 // Cuántas notas se muestran. Las más viejas quedan guardadas en notas.json (no se borran).
-const LIMITE_INICIO = 8;   // portada: 1 principal + 7 más
-const LIMITE_SECCION = 8;  // Fútbol y Otros deportes. Entrevistas muestra todas.
+const LIMITE_INICIO = 15;  // portada: 1 principal + 14 más
+const LIMITE_SECCION = 8;  // Fútbol, Mercado de pases y Otros deportes. Entrevistas muestra todas.
 const params = new URLSearchParams(location.search);
 const pagina = document.body.dataset.pagina;
 
