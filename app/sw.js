@@ -1,4 +1,4 @@
-const V = "ev-app-12";
+const V = "ev-app-13";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "index.html", "app.js", "manifest.webmanifest", "icon-192.png"])));
   self.skipWaiting();
