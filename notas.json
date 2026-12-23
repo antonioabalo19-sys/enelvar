@@ -1,5 +1,22 @@
 [
   {
+    "id": 51,
+    "titulo": "Renato Sanches fue ofrecido a Nacional",
+    "fecha": "2026-12-23",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/51.jpg",
+    "video": "",
+    "texto": [
+      "💣**Renato Sanches, mediocampista portugués de 29 años fue ofrecido al tricolor.**",
+      "El futbolista ex PSG, Bayern Munchen y que quedó libre de Panathinaikos fue ofrecido a Nacional para llegar en este periodo de pases.",
+      "El bolso ya realizó una oferta por el ex campeón de Europa, pero aun estan lejos en lo económico.",
+      "*🎙“Ahora que se filtró lo de Renato Sánchez es menos viable”,*",
+      "*“Éramos cuatro en la reunión. Cuatro sabíamos lo de Renato Sánchez. Y se filtró. Esas cosas no nos pueden pasar” indicó el dirigentes de Nacional, Alex Saul en El Espectador*"
+    ],
+    "destacada": true
+  },
+  {
     "id": 50,
     "titulo": "Benjamín Nuñez rumbo al este",
     "fecha": "2026-12-22",
@@ -63,8 +80,7 @@
     "texto": [
       "**El conjunto negriazul anunció que Jorge Fosatti no seguirá siendo su director técnico.**",
       "**El entrenador de 74 años estuvo a cargo del equipo durante treinta y tres partidos, donde registró dieciocho triunfos, ocho empates y siete derrotas. Se consagró campeón del Clausura**"
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 45,
