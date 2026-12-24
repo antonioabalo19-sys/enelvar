@@ -1,5 +1,20 @@
 [
   {
+    "id": 53,
+    "titulo": "Nacional tiene su primer fichaje para el 2027",
+    "fecha": "2026-12-24",
+    "categoria": "Mercado de pases",
+    "resumen": "",
+    "imagen": "imagenes/notas/53.jpg",
+    "video": "",
+    "texto": [
+      "Facundo Silveira es la primera alta del tricolor de cara a la próxima temporada.",
+      "Quien fue uno de los mejores laterales izquierdos del fútbol uruguayo, firmará contrato por dos años con los de La Blanqueada.",
+      "Llegará coml agente libre una vez finalice su vínculo con Montevideo City Torque."
+    ],
+    "destacada": true
+  },
+  {
     "id": 52,
     "titulo": "Damián Garcia muy cerca de volver a Peñarol",
     "fecha": "2026-12-24",
@@ -11,8 +26,7 @@
       "El carbonero está a detalles de abrochar el regreso del mediocampista de 23 años.",
       "Ya se aprobaron las condiciones por el préstamo y el monto económico por el cargo del mismo. Se espera respuesta del club arabe para finalizar la negociación.",
       "Fue muy importante la intención del jugador y su involucramiento en la negociación para que se termine dando su retorno."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 51,
