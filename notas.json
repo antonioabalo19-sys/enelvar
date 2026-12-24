@@ -1,5 +1,20 @@
 [
   {
+    "id": 52,
+    "titulo": "Damián Garcia muy cerca de volver a Peñarol",
+    "fecha": "2026-12-24",
+    "categoria": "Mercado de pases",
+    "resumen": "",
+    "imagen": "imagenes/notas/52.jpg",
+    "video": "",
+    "texto": [
+      "El carbonero está a detalles de abrochar el regreso del mediocampista de 23 años.",
+      "Ya se aprobaron las condiciones por el préstamo y el monto económico por el cargo del mismo. Se espera respuesta del club arabe para finalizar la negociación.",
+      "Fue muy importante la intención del jugador y su involucramiento en la negociación para que se termine dando su retorno."
+    ],
+    "destacada": true
+  },
+  {
     "id": 51,
     "titulo": "Renato Sanches fue ofrecido a Nacional",
     "fecha": "2026-12-23",
@@ -13,8 +28,7 @@
       "El bolso ya realizó una oferta por el ex campeón de Europa, pero aun estan lejos en lo económico.",
       "*🎙“Ahora que se filtró lo de Renato Sánchez es menos viable”,*",
       "*“Éramos cuatro en la reunión. Cuatro sabíamos lo de Renato Sánchez. Y se filtró. Esas cosas no nos pueden pasar” indicó el dirigentes de Nacional, Alex Saul en El Espectador*"
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 50,
