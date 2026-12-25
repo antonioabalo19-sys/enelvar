@@ -1,5 +1,20 @@
 [
   {
+    "id": 54,
+    "titulo": "Navidad con sabor a revanca.",
+    "fecha": "2026-12-25",
+    "categoria": "Otros deportes",
+    "resumen": "",
+    "imagen": "imagenes/notas/54.jpg",
+    "video": "",
+    "texto": [
+      "Los San Antonio Spurs se quedaron con un partidazo ante los New York Knicks por 93-91, en el Madison Square Garden, en una nueva edición del clásico navideño de la NBA.",
+      "En una reedición de las Finales de 2026, los Spurs volvieron a demostrar su carácter y se llevaron un triunfo muy ajustado. El conjunto de San Antonio llegó a tener una ventaja de 16 puntos, pero los Knicks reaccionaron y llevaron el encuentro a un cierre dramático.",
+      "La gran figura de la noche fue Victor Wembanyama, quien firmó una actuación espectacular con 41 puntos y 13 rebotes, siendo determinante para asegurar la victoria visitante.",
+      "Por el lado de New York, Jalen Brunson fue el máximo anotador de su equipo con 32 puntos, 7 rebotes y 5 asistencias, aunque su esfuerzo no fue suficiente para evitar la derrota."
+    ]
+  },
+  {
     "id": 53,
     "titulo": "Nacional tiene su primer fichaje para el 2027",
     "fecha": "2026-12-24",
