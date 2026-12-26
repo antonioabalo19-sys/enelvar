@@ -1,5 +1,25 @@
 [
   {
+    "id": 56,
+    "titulo": "Manchester City se impuso en St. James' Park y sigue en la pelea por la Premier League",
+    "fecha": "2026-12-26",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/56.jpg",
+    "video": "",
+    "texto": [
+      "Manchester City se impuso en St. James’ Park y sigue en la pelea por la Premier League",
+      "Manchester City consiguió un triunfo fundamental por 2-1 ante Newcastle United en St. James’ Park, en el encuentro correspondiente a la jornada 17 de la Premier League 2026/27, disputado este sábado 26 de diciembre, en el tradicional Boxing Day.",
+      "El conjunto dirigido por Enzo Maresca comenzó mejor el encuentro, dominando la posesión y generando situaciones de peligro. Esa superioridad se reflejó en el marcador a los 17 minutos, cuando Erling Haaland apareció para definir una buena jugada colectiva y establecer el 1-0 para los Citizens.",
+      "Newcastle no se quedó atrás y buscó reaccionar ante su público. Cuando el primer tiempo llegaba a su final, Jacob Murphy aprovechó un error del arquero Gianluigi Donnarumma para marcar el empate y devolverle la ilusión al conjunto local.",
+      "Sin embargo, la igualdad duró muy poco. Apenas unos instantes después, Jérémy Doku se encargó de devolverle la ventaja al Manchester City con una gran acción individual y una definición espectacular que dejó sin respuestas al guardameta local.",
+      "En la segunda mitad, Newcastle salió decidido a buscar el empate y presionó durante varios pasajes del encuentro. Los locales generaron situaciones para alcanzar la igualdad, pero se encontraron con una defensa visitante que logró resistir los ataques.",
+      "Manchester City también tuvo oportunidades para ampliar la diferencia y terminó administrando la ventaja hasta el pitazo final.",
+      "De esta manera, los Citizens se llevaron tres puntos importantes de una cancha complicada y alcanzaron las 34 unidades, ubicándose nuevamente en la segunda posición de la Premier League, a tres puntos del líder Arsenal. Por su parte, Newcastle se quedó con 25 puntos.",
+      "Goles: Erling Haaland (17'), Jacob Murphy (40') y Jérémy Doku (43')."
+    ]
+  },
+  {
     "id": 55,
     "titulo": "Sorpresa en el Boxing Day",
     "fecha": "2026-12-26",
