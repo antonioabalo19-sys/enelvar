@@ -1,5 +1,23 @@
 [
   {
+    "id": 55,
+    "titulo": "Sorpresa en el Boxing Day",
+    "fecha": "2026-12-26",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/55.jpg",
+    "video": "",
+    "texto": [
+      "¡HULL CITY FRENA AL LIVERPOOL EN EL BOXING DAY!",
+      "El Liverpool dejó escapar dos puntos en su visita al Hull City tras igualar 1-1 en el MKM Stadium, en una nueva jornada de la Premier League.",
+      "Los Reds se adelantaron en el marcador justo antes del descanso, cuando Alexis Mac Allister conectó un gran cabezazo tras un córner ejecutado por Dominik Szoboszlai (45+1').",
+      "Sin embargo, el conjunto local reaccionó en la segunda mitad y encontró el empate a los 60 minutos por medio de John Egan, quien aprovechó un centro de Sorba Thomas para vencer a Alisson.",
+      "El Liverpool buscó recuperar la ventaja en el tramo final, pero no consiguió romper la resistencia de los Tigers, que celebraron un valioso empate ante uno de los grandes de Inglaterra.",
+      "⚽ Resultado final: Hull City 1-1 Liverpool.",
+      "📌 Reparto de puntos en el Boxing Day: el Hull City dio pelea y el Liverpool volvió a dejar puntos en el camino."
+    ]
+  },
+  {
     "id": 54,
     "titulo": "Navidad con sabor a revanca.",
     "fecha": "2026-12-25",
