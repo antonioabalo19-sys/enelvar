@@ -1,5 +1,21 @@
 [
   {
+    "id": 64,
+    "titulo": "Sergio Rochet será nuevo jugador del Inter Miami y compartirá equipo con Messi y Suárez",
+    "fecha": "2026-12-28",
+    "categoria": "Mercado de pases",
+    "resumen": "",
+    "imagen": "imagenes/notas/64.jpg",
+    "video": "",
+    "texto": [
+      "El arquero uruguayo Sergio Rochet tiene todo encaminado para convertirse en nuevo futbolista del Inter Miami, según informó el periodista Diego Domínguez. El guardameta de 33 años alcanzó un acuerdo verbal con el conjunto estadounidense y se prepara para afrontar un nuevo desafío en su carrera.",
+      "Rochet llegará al equipo de la MLS en condición de jugador libre, luego de finalizar su vínculo con Internacional de Porto Alegre. Según la información publicada, el acuerdo será por 18 meses.",
+      "De concretarse la operación, el arquero de la selección uruguaya tendrá la oportunidad de compartir vestuario con dos figuras mundiales: Lionel Messi y Luis Suárez, en un equipo que continúa apostando por incorporar futbolistas de experiencia y jerarquía internacional.",
+      "De esta manera, Rochet podría dar un nuevo paso en su trayectoria profesional y sumarse a uno de los proyectos más destacados del fútbol estadounidense."
+    ],
+    "destacada": true
+  },
+  {
     "id": 63,
     "titulo": "Gaston Benedetti cerca de Peñarol",
     "fecha": "2026-12-28",
@@ -193,8 +209,7 @@
       "Facundo Silveira es la primera alta del tricolor de cara a la próxima temporada.",
       "Quien fue uno de los mejores laterales izquierdos del fútbol uruguayo, firmará contrato por dos años con los de La Blanqueada.",
       "Llegará coml agente libre una vez finalice su vínculo con Montevideo City Torque."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 52,
