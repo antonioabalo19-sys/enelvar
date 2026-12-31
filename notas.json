@@ -1,5 +1,22 @@
 [
   {
+    "id": 73,
+    "titulo": "Federico Martínez deja Liverpool y jugará en Sporting Cristal: Nacional se queda sin una de sus opciones",
+    "fecha": "2026-12-31",
+    "categoria": "Fútbol",
+    "resumen": "",
+    "imagen": "imagenes/notas/73.jpg",
+    "video": "",
+    "texto": [
+      "El futuro de Federico Martínez estará en el fútbol peruano. El extremo uruguayo de 30 años tiene todo acordado para convertirse en nuevo jugador de Sporting Cristal, luego de cerrar su salida de Liverpool, club en el que tuvo una destacada temporada durante 2026.",
+      "Según informó el periodista Diego Domínguez, existe un acuerdo total para que el futbolista firme un contrato por dos temporadas con el conjunto peruano.",
+      "Martínez había sido uno de los nombres que estuvo en la órbita de Nacional de cara al próximo mercado de pases. Sin embargo, finalmente su futuro estará lejos del fútbol uruguayo, ya que continuará su carrera en uno de los equipos más importantes de Perú.",
+      "Durante 2026, el extremo tuvo números destacados con la camiseta de Liverpool: disputó 40 partidos y convirtió 15 goles, convirtiéndose en una de las piezas ofensivas importantes del conjunto negriazul.",
+      "De esta manera, Federico Martínez dejará el fútbol uruguayo para afrontar un nuevo desafío en el exterior, mientras que Sporting Cristal suma a un atacante que viene de una buena temporada en nuestro país."
+    ],
+    "destacada": true
+  },
+  {
     "id": 72,
     "titulo": "NBA: Boston Celtics mantienen su racha triunfal y Phoenix Suns se quedan con un partidazo ante Philadelphia",
     "fecha": "2026-12-31",
@@ -162,8 +179,7 @@
       "Rochet llegará al equipo de la MLS en condición de jugador libre, luego de finalizar su vínculo con Internacional de Porto Alegre. Según la información publicada, el acuerdo será por 18 meses.",
       "De concretarse la operación, el arquero de la selección uruguaya tendrá la oportunidad de compartir vestuario con dos figuras mundiales: Lionel Messi y Luis Suárez, en un equipo que continúa apostando por incorporar futbolistas de experiencia y jerarquía internacional.",
       "De esta manera, Rochet podría dar un nuevo paso en su trayectoria profesional y sumarse a uno de los proyectos más destacados del fútbol estadounidense."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 63,
