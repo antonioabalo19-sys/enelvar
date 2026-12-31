@@ -1,5 +1,22 @@
 [
   {
+    "id": 74,
+    "titulo": "Peñarol se mueve en el mercado y abrochó la llegada de Eduardo Agüero",
+    "fecha": "2026-12-31",
+    "categoria": "Mercado de pases",
+    "resumen": "",
+    "imagen": "imagenes/notas/74.jpg",
+    "video": "",
+    "texto": [
+      "Peñarol continúa avanzando en la conformación de su plantel y tiene acordada la incorporación de Eduardo Agüero, defensor de 22 años que llegará procedente de Montevideo City Torque.",
+      "Según informó el periodista Diego Domínguez, las instituciones alcanzaron un acuerdo para concretar la transferencia del zaguero, por lo que el futbolista se convertirá en una nueva incorporación del conjunto aurinegro.",
+      "En principio, Peñarol adquirirá el 50% de los derechos económicos del jugador, en una operación que le permitirá sumar una alternativa para reforzar su última línea.",
+      "El equipo mirasol logró imponerse en la negociación ante Godoy Cruz de Argentina, club que también había manifestado interés en contratar al defensor.",
+      "De esta manera, Eduardo Agüero se prepara para dar un nuevo paso en su carrera y vestir la camiseta de Peñarol."
+    ],
+    "destacada": true
+  },
+  {
     "id": 73,
     "titulo": "Federico Martínez deja Liverpool y jugará en Sporting Cristal: Nacional se queda sin una de sus opciones",
     "fecha": "2026-12-31",
@@ -13,8 +30,7 @@
       "Martínez había sido uno de los nombres que estuvo en la órbita de Nacional de cara al próximo mercado de pases. Sin embargo, finalmente su futuro estará lejos del fútbol uruguayo, ya que continuará su carrera en uno de los equipos más importantes de Perú.",
       "Durante 2026, el extremo tuvo números destacados con la camiseta de Liverpool: disputó 40 partidos y convirtió 15 goles, convirtiéndose en una de las piezas ofensivas importantes del conjunto negriazul.",
       "De esta manera, Federico Martínez dejará el fútbol uruguayo para afrontar un nuevo desafío en el exterior, mientras que Sporting Cristal suma a un atacante que viene de una buena temporada en nuestro país."
-    ],
-    "destacada": true
+    ]
   },
   {
     "id": 72,
